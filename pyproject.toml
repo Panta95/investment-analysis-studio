@@ -1,0 +1,45 @@
+# Dipendenze dell'app, installate da uv (sul Raspberry con `hl`, standard di casa).
+# Le dirette sono fissate qui; tutte le versioni, indirette comprese, con gli hash,
+# stanno in uv.lock, che si usa sempre con --frozen. `uv lock` non sposta le versioni
+# già bloccate: un aggiornamento è una scelta (tools/checks/lock-dependencies.sh).
+[project]
+name = "analisi-investimenti"
+# Segnaposto richiesto da uv: la versione dell'app è in backend/app/version.py.
+version = "0"
+description = "Investment Analysis Studio"
+requires-python = "==3.14.*"
+dependencies = [
+    "fastapi==0.162.0",
+    "starlette==1.10.0",
+    "uvicorn[standard]==0.54.0",
+    "pandas==3.1.1",
+    "yfinance==1.8.0",
+    "mstarpy==11.0.1",
+    "python-dotenv==1.2.4",
+    "pydantic==2.14.3",
+    "requests==2.34.2",
+    "numpy==2.5.4",
+    "statsmodels==0.15.0",
+    "openpyxl==3.1.5",
+    "pypdf==6.21.4",
+    "exchange-calendars==4.13.2",
+    "cryptography==50.0.2",
+    # Excel .xls (formato binario vecchio) dello storico movimenti Zurich.
+    "xlrd==2.0.2",
+]
+
+[dependency-groups]
+dev = [
+    # fastapi.testclient.TestClient (test HTTP) e tools/checks/build_fixture.py: httpx2
+    # e' il seguito di httpx che Starlette 1.x accetta.
+    "httpx2==2.16.*",
+    # Fissata: lint e formattazione danno lo stesso esito in locale e in CI.
+    "ruff==0.17.4",
+]
+
+[tool.uv]
+# Non e' un pacchetto installabile: il backend si avvia da backend/ (app.main:app).
+package = false
+# Solo wheel, mai compilazione da sorgente (anche sul Raspberry ARM64): se una versione
+# nuova non ha la wheel per Python 3.14, l'installazione fallisce invece di compilare.
+no-build = true

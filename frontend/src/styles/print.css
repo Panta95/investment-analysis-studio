@@ -1,0 +1,64 @@
+
+/* ------------------------------------------------------------------ stampa
+   Il report mensile e' Ctrl+P sulla pagina Patrimonio o sul dettaglio
+   portafoglio, non un motore di report. Tre regole: si stampano i DATI e non i
+   comandi (via testata, form, pulsanti); il tema e' sempre quello chiaro (il
+   blocco dark sopra vale solo @media screen); i grafici e le tessere non si
+   spezzano fra due pagine, le tabelle lunghe invece si' -- fermarle
+   taglierebbe le righe che non entrano nel foglio. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .app-shell {
+    width: auto;
+    padding: 0;
+  }
+
+  /* Comandi e sovrimpressioni: tutto cio' che si clicca non si stampa. */
+  .tab-bar,
+  form,
+  button,
+  .action-row,
+  .secondary-link-button,
+  .undo-toast,
+  .search-overlay,
+  .confirm-dialog,
+  .popover {
+    display: none !important;
+  }
+
+  /* La tabella si stampa intera: niente scorrimento, e le ombre di scroll
+     (quattro background sovrapposti) diventerebbero macchie grigie fisse. */
+  .table-scroll {
+    overflow: visible;
+    background: none;
+  }
+
+  .panel-surface,
+  .metric-card {
+    box-shadow: none;
+  }
+
+  .stat-grid,
+  .metric-card,
+  svg,
+  .panel-header {
+    break-inside: avoid;
+  }
+
+  .panel-header {
+    break-after: avoid;
+  }
+
+  /* Un link stampato non porta da nessuna parte: resta solo il testo. */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

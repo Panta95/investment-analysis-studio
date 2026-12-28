@@ -1,0 +1,38 @@
+.history-buttons { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.history-buttons button { white-space: nowrap; }
+.history-feedback { margin: 0 auto 16px; max-width: 960px; padding: 14px 20px; position: fixed; bottom: 76px; right: 16px; width: min(620px, calc(100vw - 32px)); box-sizing: border-box; z-index: 40; border-left: 3px solid var(--measured-strong); box-shadow: 0 3px 18px var(--scrim); }
+.history-feedback p { margin: 8px 0; }
+.history-feedback .action-row { margin-top: 10px; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .history-feedback { margin: 0 10px 12px; bottom: 76px; right: 0; padding: 12px; }
+  .undo-toast { flex-wrap: wrap; max-width: calc(100vw - 24px); box-sizing: border-box; }
+}
+
+.history-workspace { display: contents; }
+
+@media print { .history-feedback { display: none !important; } }
+
+/* La cronologia nel pannello laterale. */
+.history-undo-box { padding: 14px; }
+.history-buttons-described { display: grid; gap: 8px; }
+.history-button-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; font-size: var(--text-sm); }
+.history-button-row .button { justify-content: center; }
+.history-button-row b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.history-button-row small { display: block; color: var(--muted); font-size: var(--text-xs); }
+.history-list { display: grid; }
+.history-day > .label { display: block; padding: 12px 0 6px; }
+.history-day ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.history-item { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line-soft); border-radius: 8px; font-size: var(--text-sm); }
+.history-item time { font-family: var(--font-figure); color: var(--muted); font-size: var(--text-xs); padding-top: 2px; }
+.history-item strong { font-weight: 500; overflow-wrap: anywhere; }
+.history-item-side { display: grid; gap: 4px; justify-items: end; }
+.history-undone { opacity: 0.6; }
+.history-undone strong { text-decoration: line-through; }
+.history-next { border-color: var(--measured); box-shadow: inset 3px 0 0 var(--measured); }
+.history-exclusions { font-size: var(--text-sm); color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.history-exclusions > summary { cursor: pointer; color: var(--text); font-weight: 500; }
+
+/* Con una barra delle modifiche in fondo l'avviso non deve coprirne i pulsanti:
+   in una pagina corta la barra non sta sul bordo dello schermo ma sotto il
+   contenuto, proprio dove cadrebbe l'avviso. Sale in alto a destra. */
+body:has(.draft-bar) .history-feedback { top: 120px; bottom: auto; }

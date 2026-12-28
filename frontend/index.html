@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Investment Analysis Studio</title>
+    <!--
+      Il tema si stampa PRIMA del primo render, e per questo lo script sta qui e non in
+      React: se aspettasse il montaggio dei componenti, chi usa il tema scuro si
+      prenderebbe una schermata bianca in faccia a ogni ricarica. Sono sei righe
+      duplicate da lib/theme.ts, ed e' un prezzo che si paga volentieri.
+    -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("analisi-tema");
+          var dark =
+            saved === "dark" ||
+            (saved !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

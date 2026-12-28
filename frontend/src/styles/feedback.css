@@ -1,0 +1,76 @@
+/* ------------------------------------------------------------------ skeleton
+   Il segnaposto ha l'ingombro di cio' che arrivera': tessere, grafico, righe.
+   Uno spinner dice "aspetta"; un layout che poi salta dice "ricomincia a
+   leggere". Con prefers-reduced-motion il luccichio sta fermo. */
+
+.skeleton {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--line-soft) 25%,
+    var(--panel-soft) 45%,
+    var(--line-soft) 65%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.3s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+.skeleton-label {
+  width: 45%;
+  height: 10px;
+  margin-bottom: 12px;
+}
+
+.skeleton-value {
+  width: 70%;
+  height: 20px;
+}
+
+/* Vicino all'altezza resa del LineChart (viewBox alto 360, largo fluido):
+   il salto all'arrivo dei dati deve essere piccolo, non solo assente in teoria. */
+.skeleton-chart {
+  height: 320px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+}
+
+.skeleton-rows {
+  display: grid;
+  gap: 12px;
+}
+
+.skeleton-row {
+  height: 14px;
+}
+
+/* Righe di lunghezza diversa: una tabella vera non e' un blocco unico. */
+.skeleton-row:nth-child(even) {
+  width: 88%;
+}
+
+.skeleton-row:nth-child(3n) {
+  width: 95%;
+}
+
+/* ------------------------------------------------------------------ promemoria
+   Il pallino "Da fare" in testata: ambra come le riserve -- dove lo vedi, c'e'
+   qualcosa che aspetta. Con zero cose da fare il componente non esiste proprio:
+   un contatore a zero sempre visibile sarebbe rumore. */
+
+.reminder-badge {
+  position: relative;
+}
+

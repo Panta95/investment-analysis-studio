@@ -1,0 +1,647 @@
+.portfolio-weights { min-width: 0; }
+.weights-state-summary { border-left: 3px solid var(--blue); padding: .6rem .8rem; background: var(--panel-soft); }
+
+/* Composizioni a barre: stati del piano e target. Sotto una categoria i suoi strumenti. */
+.share-bar small { color: var(--muted); font-size: var(--text-xs); }
+/* Rientrano etichetta e percentuali (in linea, su due lati): la barra resta sulla stessa scala. */
+.share-bar.is-group > div:first-child > span:first-child { color: var(--text); font-weight: 600; }
+.share-bar.is-group > div:first-child { color: var(--text); }
+.share-bar.is-nested > div:first-child { font-size: var(--text-sm); }
+.share-bar .share-relative { color: var(--muted); }
+.share-bar.is-nested .exposure-bar span { background: color-mix(in srgb, var(--teal) 60%, transparent); }
+.share-bar + .share-bar.is-group { margin-top: .8rem; }
+.share-bar.is-cash .exposure-bar span { background: var(--blue); }
+.share-bar.is-free .exposure-bar span { background: var(--muted); opacity: .45; }
+.model-composition { padding: .8rem 0 .4rem; }
+.model-composition { margin-bottom: .8rem; }
+
+/* Composizione del modello: titolo e selettore Barre/Grafici sulla stessa riga. */
+.model-composition-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .6rem; }
+.model-composition-header h4 { margin: 0; }
+.model-donuts { display: grid; gap: 1.2rem; }
+.model-donut-groups { padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+.model-donut-singles { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.model-donut-singles span { color: var(--muted); }
+.model-donut-singles strong { margin-right: .5rem; }
+
+/* ------------------------------------------- elenco dei modelli: obiettivi */
+
+.target-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+
+.target-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.target-card:hover {
+  border-color: var(--measured);
+}
+
+.target-card .group-card-head h2 {
+  font-size: 1.1rem;
+}
+
+.target-legend {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.target-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.target-legend b {
+  font-weight: 600;
+}
+
+.target-card-foot {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--text-sm);
+}
+
+.target-card-foot > div {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.target-card-foot > div.muted {
+  display: block;
+}
+
+.models-table td {
+  vertical-align: middle;
+}
+
+.models-table .year-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.models-table .year-cell .spark {
+  width: 76px;
+}
+
+.models-table .row-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+}
+
+.models-table .composition-cell {
+  min-width: 160px;
+}
+
+/* ------------------------------------------------ pagina di un modello */
+
+.model-top {
+  align-items: stretch;
+}
+
+.model-weights {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.model-weights .label {
+  margin-top: 8px;
+}
+
+.model-backtest {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.backtest-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.backtest-figures > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.backtest-figures dd {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.model-backtest svg {
+  max-height: 240px;
+}
+
+/* In attesa del risultato: lo spazio del grafico tenuto, il testo al centro. */
+.backtest-waiting {
+  display: grid;
+  place-items: center;
+}
+
+.backtest-waiting-link {
+  visibility: hidden;
+}
+
+/* La tabella modificabile in riga di strumenti e categorie. */
+.alloc-table td {
+  vertical-align: middle;
+}
+
+.alloc-table td.inputs {
+  white-space: nowrap;
+}
+
+.alloc-table td.inputs input {
+  width: 72px;
+  height: 32px;
+  min-height: 0;
+  padding: 0 8px;
+  text-align: right;
+  font-family: var(--font-figure);
+}
+
+.alloc-table td.inputs .unit {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.alloc-table .order-cell {
+  width: 1%;
+}
+
+.alloc-table .model-order-controls {
+  gap: 0;
+}
+
+.alloc-table .model-order-controls button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+
+.alloc-table .model-order-controls button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.alloc-table .model-order-controls button:disabled {
+  opacity: 0.25;
+}
+
+.alloc-table .model-drag-handle {
+  font-size: 1rem;
+}
+
+.alloc-table .bar-cell {
+  min-width: 110px;
+}
+
+.alloc-table .bar-cell .wbar-track {
+  display: block;
+}
+
+.alloc-table tr.row-off td:not(.order-cell, :nth-child(2)) {
+  opacity: 0.5;
+}
+
+.alloc-table .cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.alloc-table .cat-label .legend-dot {
+  border-radius: 50%;
+}
+
+.tree-table tr.tree-category td {
+  background: var(--neutral-soft);
+}
+
+.tree-table .tree-indent {
+  padding-left: 22px;
+}
+
+.tree-table tr.tree-add td {
+  padding-top: 6px;
+  padding-bottom: 10px;
+}
+
+.tree-table tr.tree-add .link-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.model-instruments .add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.model-instruments .add-row > :first-child {
+  flex: 1 1 320px;
+}
+
+.tree-table .add-row {
+  margin-top: 0;
+}
+
+.model-instruments .card-intro {
+  max-width: 90ch;
+  margin: -6px 0 10px;
+}
+
+.model-instruments .add-category {
+  max-width: 260px;
+  margin-top: 14px;
+}
+
+.alloc-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--measured-strong);
+  font-size: var(--text-sm);
+}
+
+.alloc-status-warn {
+  background: var(--estimate-soft);
+  color: var(--estimate);
+}
+
+.model-instruments .note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.model-instruments .note:empty {
+  display: none;
+}
+
+.settings-tab {
+  display: grid;
+  gap: 16px;
+}
+
+.settings-tab .form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.settings-tab input[readonly] {
+  background: var(--neutral-soft);
+  color: var(--muted);
+}
+
+.settings-tab .danger-zone h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.backtest-figures dd.small {
+  font-size: var(--text-sm);
+}
+
+/* La categoria di uno strumento: una tendina che si legge come testo. */
+.alloc-table .cat-select {
+  height: 30px;
+  min-height: 0;
+  padding: 0 24px 0 4px;
+  border-color: transparent;
+  background-color: transparent;
+  font-size: var(--text-sm);
+}
+
+.alloc-table .cat-select:hover,
+.alloc-table .cat-select:focus {
+  border-color: var(--line);
+}
+
+/* ------------------------------------------- pagina di un obiettivo */
+
+.target-page > .card + .card,
+.target-page > .card + .grid-2 {
+  margin-top: 0;
+}
+
+.target-bands {
+  display: grid;
+  gap: 14px;
+}
+
+.target-band-row,
+.target-band-scale {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr) minmax(0, 210px);
+  gap: 6px 16px;
+  align-items: center;
+  font-size: var(--text-sm);
+}
+
+.target-band-track {
+  position: relative;
+  height: 22px;
+}
+
+.target-band-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.target-band-range {
+  position: absolute;
+  top: 4px;
+  height: 14px;
+  border: 1px solid color-mix(in srgb, var(--measured) 40%, transparent);
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+
+.target-band-tick {
+  position: absolute;
+  top: 1px;
+  width: 2px;
+  height: 20px;
+  background: var(--measured-strong);
+  transform: translateX(-1px);
+}
+
+.target-band-now {
+  position: absolute;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+  transform: translateX(-6px);
+}
+
+.target-band-now.out {
+  background: var(--estimate);
+  box-shadow: 0 0 0 1px var(--estimate);
+}
+
+.target-band-value {
+  text-align: right;
+}
+
+.target-band-scale {
+  font-family: var(--font-figure);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.target-band-steps {
+  display: flex;
+  justify-content: space-between;
+}
+
+.target-position .target-band-legend {
+  margin: 16px 0 0;
+}
+
+.target-page .cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.target-band-legend .legend-tick {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  background: var(--measured-strong);
+}
+
+.target-band-legend .legend-range {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border: 1px solid color-mix(in srgb, var(--measured) 40%, transparent);
+  border-radius: 3px;
+  background: var(--accent-soft);
+}
+
+.target-band-legend .legend-dot.round {
+  border-radius: 50%;
+}
+
+.target-position .note {
+  margin: 8px 0 0;
+}
+
+.target-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.target-total-figure {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  font-size: 1.2rem;
+}
+
+.target-band-note {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  font-weight: 400;
+}
+
+.target-exposure-note {
+  margin: 0 0 12px;
+}
+
+.target-table tr.target-free td {
+  padding-block: 6px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.target-table tr.target-free.warn td {
+  color: var(--estimate);
+}
+
+.target-table td.inputs input::placeholder {
+  color: var(--muted);
+}
+
+.linked-table td {
+  vertical-align: middle;
+}
+
+@media (max-width: 760px) {
+  .target-band-row,
+  .target-band-scale {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .target-band-scale > span:first-child,
+  .target-band-scale > span:last-child {
+    display: none;
+  }
+
+  .target-band-value {
+    text-align: left;
+  }
+
+  .target-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------- strumenti equivalenti */
+
+.equivalents-rules p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.equivalents-page .note {
+  margin: 12px 0 0;
+}
+
+.eq-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+}
+
+.eq-card {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.eq-card .card-head {
+  margin-bottom: 0;
+}
+
+.eq-members,
+.eq-order-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.eq-members > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.eq-members .sub {
+  display: block;
+}
+
+.eq-members > li > :last-child {
+  text-align: right;
+}
+
+.eq-order {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--neutral-soft);
+  color: var(--muted);
+  font-family: var(--font-figure);
+  font-size: 0.72rem;
+}
+
+.eq-uses {
+  display: grid;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.eq-order-list {
+  gap: 6px;
+}
+
+.eq-order-list > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.eq-order-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.target-page .note,
+.equivalents-page .note {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.target-page .note a,
+.equivalents-page .note a {
+  color: inherit;
+}
+
+.eq-order-list {
+  font-weight: 400;
+}

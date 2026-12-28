@@ -1,0 +1,10 @@
+[Unit]
+Description=Analisi investimenti - backup notturno del database
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 Europe/Rome
+# Recupera un'esecuzione saltata a Raspberry spento.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,285 @@
+/* I caratteri sono serviti in locale (public/fonts): niente CDN, la app funziona
+   anche senza rete -- che e' il minimo, visto che tutto il resto legge dalla cache. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* Due voci, due mestieri. La prosa spiega; le cifre si misurano, e per misurarle
+     devono incolonnarsi: il monospaziato allinea l'unita' con l'unita' e la virgola
+     con la virgola, come su un estratto conto. E' il carattere dello strumento. */
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-figure: "IBM Plex Mono", "Consolas", monospace;
+  font-family: var(--font-body);
+
+  /* Scala tipografica: cinque gradini, non venti misure improvvisate. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  /* La cifra eroe (patrimonio, valore del portafoglio): Plex Sans 600 a cifre
+     tabulari, non il monospaziato. Al massimo due per pagina. */
+  --text-hero: 2.5rem;
+
+  /* Raggi e spazi della revisione grafica (variante B "cruscotto"). */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 12px;
+
+  --bg: #eef1f4;
+  --panel: #ffffff;
+  --panel-soft: #f7f9fa;
+  --text: #131b26;
+  --muted: #5d6a79;
+  --line: #d5dce3;
+  --line-soft: #e6ebf0;
+
+  /* Superfici che prima erano scritte a mano dentro le regole: un campo di testo, un
+     bottone quieto, il riquadro di un grafico, il binario di una barra, il velo dietro
+     una conferma. Sono token perche' in un tema scuro nessuna di queste e' bianca. */
+  --field-bg: #ffffff;
+  --button-soft-bg: #eef2f7;
+  /* Contorno dei comandi: più contrastato delle linee decorative dei pannelli. */
+  --button-line: #7b8794;
+  --button-soft-hover-bg: #e4eaf1;
+  --button-soft-hover-line: #5d6a79;
+  --plot-bg: #fbfcfe;
+  --axis: #aab5c2;
+  --track: #e8edf2;
+  --scrim: rgba(15, 23, 42, 0.45);
+  /* Testo che sta SOPRA un fondo colorato pieno: un bottone teal, una pillola ambra.
+     Non e' "bianco": e' "il contrario del fondo". Nel tema scuro l'accento diventa
+     chiaro, e il bianco sopra il teal chiaro sarebbe illeggibile (2:1) -- li' l'inchiostro
+     torna scuro. Un token solo, che cambia verso col tema. */
+  --on-accent: #ffffff;
+
+  /* Il colore qui dentro non decora: dice che *tipo* di numero stai guardando.
+     Verde: misurato, esatto, sommabile. Ambra: stimato, o un limite inferiore, o
+     qualcosa che manca. Rosso: una perdita. Chi conosce questa regola legge la app
+     senza leggere le didascalie.
+
+     Il teal e' a tinta OKLCH ~170, non ~187 come una volta: alla vecchia tinta il
+     gamut sRGB non raggiunge la croma minima (0.10) a queste luminosita', e il
+     validatore lo leggeva quasi grigio (0.082). Spostarsi verso il verde-acqua e'
+     l'unico modo di dare voce al colore senza schiarirlo: croma 0.10, bianco
+     sopra a 5.2:1, testo su sfondo pagina a 4.6:1 -- tutti computati, non a occhio. */
+  --measured: #0c7b60;
+  --measured-strong: #06614b;
+  --estimate: #a4590a;
+  --loss: #a4123c;
+
+  /* Alias storici: il resto del CSS li usa ancora, e cambiano tono con i token sopra. */
+  --teal: var(--measured);
+  --teal-strong: var(--measured-strong);
+  --amber: var(--estimate);
+  --blue: #1d4ed8;
+  --danger: var(--loss);
+  --accent-rgb: 12, 123, 96;
+  --danger-rgb: 164, 18, 60;
+  --estimate-rgb: 164, 89, 10;
+  --neutral-rgb: 100, 116, 139;
+  --accent-soft: #ebf6f2;
+  --estimate-soft: #fdf5ea;
+  /* Il fondo di una perdita (tessera, chip): il gemello di --accent-soft. */
+  --loss-soft: #fbeef2;
+  /* Il fondo neutro di una pillola o di un'icona quieta. */
+  --neutral-soft: #eef2f7;
+  /* Il guadagno e' il verde "misurato": un alias, non un altro colore. */
+  --gain: var(--measured);
+  --gain-strong: var(--measured-strong);
+
+  /* La palette delle serie nei grafici. Sta qui e non nel TypeScript perche' il tema
+     la deve poter cambiare: i componenti la usano come var(--chart-n) dentro `style`,
+     e non sanno di che colore sia. L'ordine e' fisso: la tinta segue l'entita', non
+     la sua posizione, cosi' spegnere una serie non ne ripinge un'altra.
+     La serie 1 e' lo stesso teal dell'accento.
+     Da sei a dieci: con sei le serie finivano e si riusavano gia' nell'analisi e
+     nelle esposizioni, e due entita' diverse si ritrovavano dello stesso colore.
+     Le quattro nuove non sono scelte a occhio: l'intera decina passa i sei controlli
+     del validatore (banda L, croma, separazione CVD e a vista fra coppie adiacenti,
+     contrasto sulla superficie) in entrambi i temi. Oltre la decima si ricicla, ma
+     a quel punto la distinzione la porta il tratto (i componenti sono tratteggiati),
+     non il colore. */
+  --chart-1: #0c7b60;
+  --chart-2: #b45309;
+  --chart-3: #1d4ed8;
+  --chart-4: #be123c;
+  --chart-5: #6d28d9;
+  --chart-6: #166534;
+  --chart-7: #a21caf;
+  --chart-8: #0891b2;
+  --chart-9: #db2777;
+  --chart-10: #4d7c0f;
+  /* La fetta non coperta di una torta: assenza di dato, non una serie. */
+  --chart-uncovered: #c3cbd5;
+  /* La liquidita' nelle composizioni: grigio-azzurro, non una serie. */
+  --chart-cash: #8795a6;
+  /* Le cripto nelle composizioni e nei confronti: un arancio, non una serie. */
+  --chart-crypto: #d9822b;
+
+  /* La scala sequenziale: una tinta sola (quella dell'accento), sette gradini
+     di luminosita'. Serve dove il colore codifica QUANTO -- la heatmap delle
+     sovrapposizioni, domani mappe di concentrazione. Validata coi controlli
+     ordinali: luminosita' monotona, passi visibili (dL >= 0.06), estremo
+     chiaro leggibile sulla superficie. Nel tema scuro l'ancora si ribalta. */
+  --seq-1: #66c3a4;
+  --seq-2: #51ae91;
+  --seq-3: #3b9b7e;
+  --seq-4: #23876c;
+  --seq-5: #0c745a;
+  --seq-6: #09604a;
+  --seq-7: #054c3a;
+  /* L'inchiostro sopra i gradini 4-7: qui sono scuri e serve il bianco; nel
+     tema scuro sono chiari e l'inchiostro torna scuro. Sui gradini 1-3 basta
+     var(--text), che cambia verso da solo. */
+  --seq-ink-high: #ffffff;
+
+  /* Un'ombra sola, e usata di rado: se tutto e' sollevato, niente lo e'. */
+  --shadow: 0 10px 30px rgba(19, 27, 38, 0.07);
+  /* L'ombra minima del segmento attivo di un controllo segmentato. */
+  --shadow-sm: 0 1px 2px rgba(19, 27, 38, 0.08);
+
+  /* L'ombra sul bordo di una tabella che scorre: dice "qui c'e' altro". */
+  --edge-shadow: rgba(19, 27, 38, 0.22);
+}
+
+/* Il tema scuro non e' il chiaro ribaltato: e' scelto.
+
+   I colori delle serie, in particolare, sono stati scelti e *validati* contro il fondo
+   scuro (fascia di luminosita', soglia di croma, separazione per i daltonismi,
+   contrasto): quelli del tema chiaro, messi qui, avrebbero avuto quattro serie su sei
+   sotto il rapporto di contrasto minimo -- leggibili solo da chi sa gia' cosa cercare.
+   Toni e ordine restano gli stessi, quindi la semantica non si muove di un millimetro:
+   verde = misurato, ambra = stimato, rosso = perdita.
+
+   Vale solo a schermo: in stampa restano i token chiari di :root, qualunque sia il
+   tema attivo. Una pagina scura stampata sarebbe un foglio di inchiostro pieno, e i
+   colori scuri sono validati contro il fondo scuro, non contro la carta. */
+@media screen {
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #12161c;
+  --panel: #1a1f27;
+  --panel-soft: #212832;
+  --text: #e6eaef;
+  --muted: #9aa6b4;
+  --line: #2f3945;
+  --line-soft: #262f3a;
+
+  --field-bg: #151a21;
+  --button-soft-bg: #262f3a;
+  --button-line: #7b899b;
+  --button-soft-hover-bg: #2f3945;
+  --button-soft-hover-line: #9aa6b4;
+  --plot-bg: #161b22;
+  --axis: #4a5766;
+  --track: #2a333e;
+  --scrim: rgba(3, 6, 10, 0.65);
+  --edge-shadow: rgba(0, 0, 0, 0.55);
+  --on-accent: #0c1a18;
+
+  --measured: #2fb9a4;
+  --measured-strong: #5fd3c0;
+  --estimate: #e0982c;
+  --loss: #f0637f;
+
+  --blue: #60a5fa;
+  --accent-rgb: 47, 185, 164;
+  --danger-rgb: 240, 99, 127;
+  --estimate-rgb: 224, 152, 44;
+  --neutral-rgb: 148, 163, 184;
+  --accent-soft: #16302d;
+  --estimate-soft: #2e2413;
+  --loss-soft: #33161f;
+  --neutral-soft: #262f3a;
+
+  --chart-1: #10a695;
+  --chart-2: #d97706;
+  --chart-3: #3b82f6;
+  --chart-4: #f43f5e;
+  --chart-5: #8b5cf6;
+  --chart-6: #1faf56;
+  /* Non il ribaltamento automatico dei chiari: su fondo scuro la banda di
+     luminosita' utile e' piu' stretta, e questi quattro sono i gradini che ci
+     stanno dentro passando gli stessi sei controlli. */
+  --chart-7: #d946ef;
+  --chart-8: #0891b2;
+  --chart-9: #ec4899;
+  --chart-10: #65a30d;
+  --chart-uncovered: #4a5766;
+  --chart-cash: #7d8a9b;
+  --chart-crypto: #e59a4f;
+
+  /* Scala sequenziale ribaltata: su fondo scuro "tanto" e' chiaro. Stessa
+     tinta del chiaro, validata contro la SUA superficie. */
+  --seq-1: #075844;
+  --seq-2: #0b6c54;
+  --seq-3: #178065;
+  --seq-4: #329377;
+  --seq-5: #49a789;
+  --seq-6: #5ebb9d;
+  --seq-7: #72cfb0;
+  --seq-ink-high: #12161c;
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  white-space: nowrap;
+}

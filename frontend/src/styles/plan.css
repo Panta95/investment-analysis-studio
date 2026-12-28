@@ -1,0 +1,384 @@
+/* Piano verso l'obiettivo di un profilo gestito. */
+
+.plan-page {
+  display: grid;
+  gap: 16px;
+}
+
+.plan-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.plan-empty {
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.plan-empty h2,
+.plan-empty p {
+  margin: 0;
+}
+
+/* Stati e composizione affiancati. */
+.plan-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.state-table tr.is-selected td {
+  background: var(--accent-soft);
+}
+
+.state-table tr.is-selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--measured);
+}
+
+.state-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.state-pick input {
+  margin: 0;
+  accent-color: var(--measured);
+}
+
+.state-table .state-note {
+  padding-left: 21px;
+}
+
+.state-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.state-total .small {
+  color: var(--muted);
+}
+
+.state-composition .stack-bar-block {
+  margin-bottom: 14px;
+}
+
+.state-alloc-cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.state-alloc-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state-alloc-name small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.state-alloc .figure.muted {
+  min-width: 52px;
+}
+
+/* Parametri del piano in una griglia: quattro colonne, vendite e acquisti in due riquadri. */
+.plan-config {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 14px;
+  align-items: start;
+}
+
+.plan-config .field-stack {
+  margin: 0;
+}
+
+.plan-schedule {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--panel-soft);
+}
+
+.plan-schedule legend {
+  float: left;
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.plan-field-hint {
+  grid-column: 1 / -1;
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.plan-wide {
+  grid-column: span 2;
+}
+
+/* Dallo stato all'obiettivo, per categoria. */
+.plan-rows-card .card-head {
+  padding: 16px 18px 0;
+}
+
+.plan-rows-card .weight-legend {
+  margin: 0;
+}
+
+.plan-rows .wbar {
+  min-width: 150px;
+}
+
+.plan-wbar-now,
+.plan-lg-now {
+  background: var(--chart-cash) !important;
+}
+
+.plan-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plan-cat i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.plan-rows td.plan-indent {
+  padding-left: 30px;
+}
+
+.plan-act {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.plan-act-sell {
+  background: var(--loss-soft);
+  color: var(--loss);
+}
+
+.plan-act-buy {
+  background: var(--accent-soft);
+  color: var(--measured-strong);
+}
+
+.plan-act-hold {
+  background: var(--neutral-soft);
+  color: var(--muted);
+}
+
+/* Il calendario come linea del tempo: data, binario, ordini, liquidità dopo. */
+.plan-timeline {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 110px 24px minmax(0, 1fr) 160px;
+  gap: 12px;
+  align-items: start;
+  font-size: var(--text-sm);
+}
+
+.tl-when,
+.tl-after {
+  padding-top: 10px;
+  text-align: right;
+}
+
+.tl-when small,
+.tl-after small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.tl-rail {
+  position: relative;
+  align-self: stretch;
+}
+
+.tl-rail::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-soft);
+}
+
+.tl-row:first-child .tl-rail::before {
+  top: 16px;
+}
+
+.tl-row:last-child .tl-rail::before {
+  bottom: calc(100% - 16px);
+}
+
+.tl-rail::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--measured);
+  border-radius: 50%;
+  background: var(--panel);
+  box-sizing: border-box;
+}
+
+.tl-orders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0 12px;
+}
+
+.order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: var(--text-xs);
+}
+
+.order-chip .figure {
+  font-size: var(--text-xs);
+}
+
+.cash-line {
+  height: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.cash-line span {
+  display: block;
+  height: 100%;
+  background: var(--chart-cash);
+}
+
+.tl-after.is-negative b {
+  color: var(--estimate);
+}
+
+/* L'editor dello stato nel pannello laterale. */
+.state-editor .form-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.state-mode {
+  display: grid;
+  gap: 6px;
+}
+
+.state-rows td {
+  vertical-align: middle;
+}
+
+.state-rows .field-stack,
+.state-rows .field-stack > * {
+  gap: 0;
+  margin: 0;
+}
+
+.state-rows .compact-field label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.state-rows td:first-child {
+  min-width: 240px;
+}
+
+.state-rows td:nth-child(2) {
+  width: 11rem;
+}
+
+.state-rows select {
+  width: 100%;
+  min-width: 130px;
+  font-size: var(--text-sm);
+}
+
+.state-rows td.num .field-stack {
+  width: 8rem;
+  margin-left: auto;
+}
+
+.state-rows td.num input {
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .plan-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan-config {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .plan-config,
+  .plan-schedule,
+  .state-alloc-cols,
+  .state-editor .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan-schedule,
+  .plan-wide {
+    grid-column: auto;
+  }
+
+  .tl-row {
+    grid-template-columns: 80px 24px minmax(0, 1fr);
+  }
+
+  .tl-after {
+    grid-column: 3;
+    padding-top: 0;
+    text-align: left;
+  }
+}

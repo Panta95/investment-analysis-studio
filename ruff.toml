@@ -1,0 +1,45 @@
+# Regole di lint scelte esplicitamente, non il predefinito di ruff 0.17 (circa 400
+# regole, molte solo di stile). Alle E4, E7, E9, F delle versioni precedenti si
+# aggiungono import ordinati, sintassi aggiornata, bugbear e una scelta di regole che
+# possono nascondere difetti veri (scelta del 6 novembre 2026, nessun difetto vero
+# trovato). Le eccezioni generiche volute (BLE001, S110, S112) hanno un noqa con il
+# motivo. Lasciate fuori perche' solo stile: C408 (dict(...) usato di proposito), le
+# SIM, PERF102 e le singole FURB/PL/PIE/RUF023 non elencate sotto.
+# Niente target-version: con py314 ruff scriverebbe `except A, B:` senza parentesi
+# (PEP 758) e toglierebbe le virgolette ai riferimenti in avanti degli schemi Pydantic.
+
+# Cartelle dei moduli del progetto, per ordinare gli import (gruppo first-party):
+# backend (app), backend/tests (_temp, _api_support...) e tools/testing (offline).
+src = ["backend", "backend/tests", "tools/testing"]
+# pyproject.toml dichiara Python 3.14 per uv: senza questa riga ruff la userebbe.
+target-version = "py311"
+
+[lint]
+select = [
+    "E4", "E7", "E9", "F", "I", "UP", "B",
+    "BLE001", "FURB167", "ISC004", "PLW1510", "RUF007", "RUF012", "RUF059", "RUF100",
+    "S110", "S112",
+]
+# B905 (zip senza strict=): le coppie consecutive usano itertools.pairwise (RUF007);
+# negli zip rimasti le lunghezze coincidono per costruzione, e strict=True
+# cambierebbe un troncamento silenzioso in un errore in produzione.
+ignore = ["B905"]
+
+[lint.per-file-ignores]
+# I finti provider e le funzioni per i thread definiti dentro un ciclo si usano nello
+# stesso giro, e a volte leggono di proposito valori riassegnati dopo (B023).
+"backend/tests/**" = ["B023"]
+
+[lint.flake8-bugbear]
+# Depends, Query, ... nei valori predefiniti sono l'uso previsto di FastAPI (B008).
+extend-immutable-calls = [
+    "fastapi.Body",
+    "fastapi.Cookie",
+    "fastapi.Depends",
+    "fastapi.File",
+    "fastapi.Form",
+    "fastapi.Header",
+    "fastapi.Path",
+    "fastapi.Query",
+    "fastapi.Security",
+]

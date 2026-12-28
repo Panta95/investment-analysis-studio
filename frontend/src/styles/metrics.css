@@ -1,0 +1,83 @@
+
+/* Una sola griglia per le tessere-statistica: erano quattro wrapper
+   (summary-grid, data-summary-grid, price-readout-grid, snapshot-stats-grid)
+   con quattro respiri diversi per lo stesso concetto. Il minimo di tessera
+   e' una variabile: le card elevate (analisi, cassa, tempismo) chiedono aria. */
+.stat-grid {
+  display: grid;
+  /* min(100%, ...): una tessera non allarga la pagina oltre lo schermo. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tile-min, 150px)), 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-grid:last-child {
+  margin-bottom: 0;
+}
+
+.stat-grid-wide {
+  --tile-min: 210px;
+}
+
+/* Due colonne fisse: le letture di prezzo nella colonna laterale vanno in coppia. */
+.stat-grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* La tessera piatta la disegna la griglia: StatTile senza `elevated` e' un div
+   nudo. Le card elevate sono <article class="metric-card"> e non c'entrano. */
+.stat-grid > div {
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--panel-soft);
+}
+
+.stat-grid > div strong {
+  display: block;
+  margin: 7px 0 4px;
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.stat-grid p {
+  margin: 0;
+}
+
+.metric-card {
+  padding: 16px;
+}
+
+/* Le cifre sono il soggetto di questa app, non un dettaglio della prosa: hanno una voce
+   loro. Monospaziate e tabulari, cosi' un 1 occupa quanto un 8 e le colonne si leggono
+   a colpo d'occhio invece che una riga per volta. */
+.metric-card strong,
+.stat-grid strong,
+.figure {
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Intl mette uno spazio unificatore prima del simbolo di valuta. In monospaziato quello
+   spazio vale una cifra intera, e "39.358,89 €" si apre in due tronconi: si stringe. */
+.metric-card strong,
+.stat-grid strong,
+.figure,
+.metrics-table td.num {
+  word-spacing: -0.28em;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 8px 0 6px;
+  font-size: var(--text-lg);
+  line-height: 1.24;
+}
+
+.metric-card-highlight {
+  border-color: rgba(var(--accent-rgb),0.35);
+  background: var(--accent-soft);
+}

@@ -1,0 +1,115 @@
+/* Laboratorio CMA: card affiancate per allocazioni e scenari, il ventaglio dei
+   percentili, la mappa delle correlazioni. Il resto viene da ui.css. */
+.cma-page { min-width: 0; }
+.lab-plain-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+/* Campi numerici nelle tabelle del laboratorio, come nella tabella del modello. */
+.cma-page td.inputs, .side-panel td.inputs { white-space: nowrap; }
+.cma-page td.inputs input, .side-panel td.inputs input {
+  width: 72px; height: 32px; min-height: 0; padding: 0 8px; text-align: right; font-family: var(--font-figure);
+}
+.cma-page td.inputs input::placeholder, .side-panel td.inputs input::placeholder { color: var(--muted); }
+.cma-page td.inputs .unit, .side-panel td.inputs .unit { margin-left: 4px; color: var(--muted); font-size: var(--text-sm); }
+.add-line { display: inline-flex; align-items: center; gap: 4px; justify-self: start; }
+
+/* Allocazioni */
+.lab-allocs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+.lab-alloc, .lab-alloc > fieldset { display: grid; gap: 12px; align-content: start; }
+.lab-alloc-head { display: flex; align-items: flex-start; gap: 8px; }
+.lab-alloc-head > div { display: grid; gap: 4px; min-width: 0; }
+.lab-alloc-head h3 { margin: 0; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.lab-alloc-head .popover-root { margin-left: auto; margin-top: -6px; margin-right: -8px; }
+.lab-alloc-table td { padding-block: 7px; vertical-align: middle; }
+.lab-alloc-table td:first-child { overflow-wrap: anywhere; }
+.lab-alloc-table .sub { margin-top: 4px; }
+.lab-alloc-table .pill-button .pill { cursor: pointer; }
+.lab-remove { width: 1%; padding-inline: 0 !important; }
+.lab-remove .icon-button { width: 28px; height: 28px; color: var(--muted); }
+.lab-alloc-sum { display: flex; justify-content: space-between; font-size: var(--text-sm); padding-top: 8px; border-top: 1px solid var(--line); font-weight: 600; }
+.lab-strong { color: var(--text); }
+.lab-alloc-new { border-style: dashed; background: transparent; }
+.lab-alloc-new h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.lab-alloc-new .button { justify-content: center; }
+
+/* Scenari */
+.lab-scens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
+.lab-scen .card-head { margin-bottom: 0; }
+.lab-scen-body { display: grid; gap: 12px; margin-top: 12px; }
+.lab-scen-body .grid-3 { gap: 10px; }
+.lab-scen-body input[readonly] { background: var(--neutral-soft); color: var(--muted); }
+.lab-scen .new-card, .lab-scens > .new-card { min-height: 260px; }
+
+/* Risultati */
+.lab-projection .measure-strip { margin-bottom: 12px; }
+.lab-fan-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: var(--text-sm); color: var(--muted); margin-bottom: 6px; }
+.lab-fan-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.lab-fan-legend i { width: 16px; height: 10px; display: inline-block; border-radius: 2px; }
+.lab-key-outer { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--measured) 25%, transparent); }
+.lab-key-inner { background: color-mix(in srgb, var(--measured) 28%, transparent); }
+.lab-key-line { height: 0 !important; border-top: 2px solid var(--measured); border-radius: 0 !important; }
+.lab-key-dash { height: 0 !important; border-top: 2px dashed var(--axis); border-radius: 0 !important; }
+.lab-fan-read { margin-left: auto; color: var(--text); }
+.lab-fan svg { display: block; width: 100%; height: 280px; touch-action: pan-y; }
+.lab-fan text { fill: var(--muted); font-size: 11px; font-family: var(--font-figure); }
+.lab-fan-plot { fill: var(--plot-bg); }
+.lab-fan-grid { stroke: var(--line-soft); }
+.lab-fan-outer { fill: var(--accent-soft); }
+.lab-fan-inner { fill: color-mix(in srgb, var(--measured) 28%, transparent); }
+.lab-fan-capital { stroke: var(--axis); stroke-dasharray: 5 4; }
+.lab-fan-median { fill: none; stroke: var(--measured); stroke-width: 2; }
+.lab-fan-guide { stroke: var(--axis); }
+.lab-compare td.num { white-space: nowrap; }
+.lab-compare tr.is-selected td { background: var(--accent-soft); }
+.lab-indent { padding-left: 20px !important; }
+.lab-row-button { border: 0; padding: 0; background: none; font: inherit; font-weight: 600; color: inherit; cursor: pointer; text-align: left; }
+.lab-row-button:hover { color: var(--measured-strong); }
+.lab-risk-rows { display: grid; gap: 10px; }
+.lab-risk-row { display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr) 52px 52px; gap: 12px; align-items: center; font-size: var(--text-sm); }
+.lab-risk-row > span:first-child { overflow-wrap: anywhere; }
+.lab-risk-row .figure { text-align: right; }
+.lab-risk-bars { display: grid; gap: 3px; }
+.lab-risk-bars span { display: block; height: 7px; border-radius: 999px; }
+.lab-risk-weight { background: var(--chart-cash, var(--axis)); }
+.lab-risk-share { background: var(--measured); }
+.lab-risk-legend { margin-top: 12px; }
+.lab-notes { display: grid; gap: 8px; }
+.lab-notes p { margin: 0; }
+.lab-progress { display: grid; gap: 6px; }
+.lab-progress progress { width: 100%; height: 8px; accent-color: var(--measured); }
+
+/* Ipotesi CMA */
+.cma-page tr.row-off td { color: var(--muted); }
+.lab-heat { border-collapse: separate; border-spacing: 2px; font-family: var(--font-figure); font-size: 0.7rem; }
+.lab-heat th { font-weight: 500; color: var(--muted); padding: 4px 6px; text-align: right; white-space: nowrap; font-family: var(--font-body); font-size: var(--text-xs); }
+.lab-heat thead th { text-align: left; vertical-align: bottom; height: 130px; padding: 0 0 4px; }
+.lab-heat thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); max-height: 126px; overflow: hidden; text-overflow: ellipsis; }
+.lab-heat td { min-width: 40px; height: 30px; text-align: center; border-radius: 4px; color: var(--text); }
+
+/* Pannelli */
+.lab-scroll { max-height: 360px; overflow: auto; }
+.lab-exposures select { width: 100%; min-width: 0; }
+.section-title-sm { margin: 0 0 8px; font-size: var(--text-md, 1rem); font-weight: 600; }
+
+@media (max-width: 720px) {
+  .lab-risk-row { grid-template-columns: minmax(0, 1fr) 52px 52px; }
+  .lab-risk-bars { grid-column: 1 / -1; grid-row: 2; }
+  .lab-fan-read { margin-left: 0; }
+}
+
+/* Ritocchi dopo le prime catture */
+.cma-page .note { margin: 10px 0 0; color: var(--muted); font-size: var(--text-sm); }
+.cma-page .card-aside { justify-content: flex-end; }
+.cma-page .card-aside select { width: auto; max-width: 100%; }
+.lab-scens { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+.lab-scen .card-head { flex-wrap: nowrap; align-items: flex-start; }
+.lab-scen .card-head h2 { overflow-wrap: anywhere; }
+.lab-scen details.fold > summary, .lab-alloc details.fold > summary { font-size: var(--text-sm); color: var(--measured-strong); }
+.cma-page .card-lead { margin: 0 0 10px; color: var(--muted); font-size: var(--text-sm); }
+.lab-heat thead th { height: 170px; }
+.lab-heat thead th span { max-height: 166px; }
+
+/* Calcoli del progetto: quale si guarda, e le sue ipotesi da riprendere. */
+.lab-history { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.lab-history-pick { display: inline-flex; align-items: center; gap: 8px; }
+.lab-history-pick select { width: auto; }
+.lab-history-end { margin-left: auto; }

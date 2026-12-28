@@ -1,0 +1,44 @@
+
+/* Nome strumento nel registro operazioni: si accorcia con l'ellissi per fare
+   posto al ticker. Il titolo completo resta nel tooltip (attributo title). */
+.compact-table td.cell-clip {
+  max-width: 180px;
+}
+
+.compact-table td.cell-clip > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-cta,
+  .action-row button {
+    width: 100%;
+  }
+
+  .snapshot-exposure-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}
+
+.wealth-mode {
+  display: grid;
+  gap: 8px;
+}
+.model-order-controls { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.model-order-controls button { min-width: 36px; min-height: 38px; padding: 6px; }
+.model-drag-handle { font-size: 1.5rem; padding: 4px; color: var(--muted); cursor: grab; user-select: none; }
+.model-drag-handle[draggable="false"] { cursor: default; opacity: .4; }

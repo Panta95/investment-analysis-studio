@@ -1,0 +1,307 @@
+
+.metric-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+/* La superficie (bordo/sfondo/ombra/padding) arriva da .panel-surface nel markup;
+   qui .control-panel aggiunge solo il comportamento sticky del pannello di configurazione.
+   Le due colonne (parametri a sinistra, grafici a destra) sono ancorate al viewport e
+   scorrono ciascuna per conto proprio: cosi' si possono leggere i grafici in fondo senza
+   perdere di vista i parametri, e viceversa. La media query a 1024px annulla tutto questo
+   quando le colonne si impilano. */
+
+.workspace {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+/* La spaziatura verticale tra i pannelli dei risultati e' data dal gap della griglia:
+   annullo il margine di questi due elementi (condivisi con altre pagine) solo qui. */
+.workspace > .stat-grid {
+  margin-bottom: 0;
+}
+
+.panel-header {
+  margin-bottom: 16px;
+}
+
+.prices-status {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  padding: 10px 14px;
+  max-width: 460px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 0.86rem;
+}
+
+.prices-status > div {
+  display: contents;
+}
+
+.prices-status dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.prices-status dd {
+  margin: 0;
+}
+
+.prices-status-warn dd {
+  color: var(--amber);
+}
+
+@media (max-width: 640px) {
+  .prices-status {
+    max-width: none;
+  }
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+/* Pannello richiudibile (details/summary): stessa superficie di .panel-surface,
+   con l'intestazione cliccabile che apre e chiude il corpo. Il marker di default
+   e' nascosto, al suo posto una freccia che ruota all'apertura. */
+.collapsible-panel > summary.collapsible-summary {
+  cursor: pointer;
+  list-style: none;
+  margin-bottom: 0;
+}
+.collapsible-panel[open] > summary.collapsible-summary {
+  margin-bottom: 16px;
+}
+.collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+.collapsible-summary strong::before {
+  content: "\25B8";
+  display: inline-block;
+  margin-right: 8px;
+  color: var(--muted);
+  transition: transform 120ms ease;
+}
+.collapsible-panel[open] > .collapsible-summary strong::before {
+  transform: rotate(90deg);
+}
+
+/* Punti cerchiati sul grafico prezzi: sospetti in ambra, esclusi spenti. */
+.chart-highlight {
+  fill: var(--panel);
+  fill-opacity: 0.6;
+  stroke-width: 2.4;
+}
+.chart-highlight-warn {
+  stroke: var(--amber);
+}
+.chart-highlight-excluded {
+  stroke: var(--muted);
+  stroke-dasharray: 3 2;
+}
+
+/* Le etichette sono la voce dello strumento: monospaziate, piccole, spaziate. E' il
+   registro delle scritte incise su un pannello di misura, non su un titolo. */
+.panel-header span,
+.metric-label,
+.eyebrow {
+  font-family: var(--font-figure);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* L'occhiello era ambra. Ma l'ambra qui dentro significa "stimato, incerto, un
+   minimo": sprecarla per dire "Sottostante" la svuota proprio dove serve. */
+.eyebrow {
+  color: var(--muted);
+}
+
+.metric-card p,
+.field-stack small,
+.muted-paragraph {
+  color: var(--muted);
+}
+
+.metric-card p {
+  margin: 0;
+}
+
+.field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field-stack label {
+  font-weight: 700;
+}
+
+.field-stack > span {
+  font-weight: 700;
+}
+
+.status-note {
+  min-height: 18px;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: var(--field-bg);
+  color: var(--text);
+}
+
+/* Il focus deve *vedersi*: chi naviga da tastiera non ha un puntatore che gli dica
+   dove si trova. Prima i link non erano coperti, e la navigazione e' fatta di link. */
+input:focus,
+select:focus,
+textarea:focus,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--measured);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Chi ha chiesto meno movimento lo ha chiesto sul serio. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.secondary-button,
+.cta-button {
+  min-height: 38px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.secondary-button {
+  padding: 9px 12px;
+  border-color: var(--button-line);
+  background: var(--button-soft-bg);
+  color: var(--text);
+}
+
+/* Un link vestito da bottone (es. "Scarica" di un backup) non deve tradirsi
+   con la sottolineatura, e in un contesto flex deve centrare il testo da se'. */
+a.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Le azioni distruttive conservano il testo rosso e un contorno neutro visibile. */
+.secondary-button-danger {
+  background: none;
+  border-color: var(--button-line);
+  color: var(--danger);
+}
+
+.secondary-button.secondary-button-danger:hover {
+  border-color: var(--danger);
+  background: rgba(var(--danger-rgb), 0.08);
+  color: var(--danger);
+}
+
+.cta-button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 14px;
+  background: var(--teal);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.secondary-button:hover {
+  border-color: var(--button-soft-hover-line);
+  background: var(--button-soft-hover-bg);
+}
+
+.cta-button:hover {
+  background: var(--teal-strong);
+}
+
+.cta-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.field-error,
+.error-banner {
+  color: var(--danger);
+}
+
+.error-banner {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(var(--danger-rgb),0.18);
+  border-radius: 8px;
+  background: rgba(var(--danger-rgb),0.08);
+}
+
+/* CollapsiblePanel: pannello compatto, area scorrevole con l'intestazione della
+   tabella fissa, e altezza regolabile con la maniglia sotto. */
+.compact-panel { min-width: 0; }
+.compact-panel > .collapsible-summary { cursor: pointer; min-height: 36px; gap: 10px; }
+.compact-panel > summary:focus-visible, .panel-scroll:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.compact-panel-body { min-width: 0; }
+.compact-panel-body > .panel-header:empty { display: none; }
+.panel-summary { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.panel-scroll { max-height: min(460px, 60dvh); overflow: auto; scrollbar-gutter: stable; }
+.panel-scroll > table > thead { position: sticky; top: 0; z-index: 2; background: var(--panel); }
+.panel-scroll > table > thead th { background: var(--panel); }
+.resizable-scrollbox { min-width: 0; max-width: 100%; }
+.panel-size-controls { display: none; }
+@media screen and (min-width: 641px) and (pointer: fine) {
+  .panel-scroll.has-custom-height { height: min(var(--panel-height), 85dvh); max-height: none; box-sizing: border-box; }
+  .panel-size-controls { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+  .panel-resize-handle { flex: 1; min-width: 40px; height: 24px; display: grid; place-items: center;
+    font-size: var(--text-xs); border-top: 1px solid var(--line-soft); color: var(--muted); cursor: ns-resize; touch-action: none; user-select: none; }
+  .panel-resize-handle:hover { background: var(--panel); color: var(--teal); }
+  .panel-resize-handle:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+}
+@media print {
+  .panel-scroll { max-height: none; overflow: visible; }
+  .resizable-scrollbox .panel-scroll { height: auto !important; max-height: none !important; overflow: visible; }
+  .panel-size-controls { display: none !important; }
+}

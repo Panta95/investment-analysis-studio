@@ -1,0 +1,61 @@
+[Unit]
+Description=Analisi investimenti
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=analisi-investimenti
+Group=analisi-investimenti
+WorkingDirectory=/opt/analisi-investimenti/backend
+EnvironmentFile=/etc/analisi-investimenti/analisi-investimenti.env
+# Un solo worker: throttle dei login, lock dei provider e transazioni vivono nel processo.
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 WEB_CONCURRENCY=1
+Environment=TZ=Europe/Rome
+# Morningstar: ChromeDriver di sistema, Chromium grafico sul display virtuale di xvfb-run.
+Environment=SE_CHROMEDRIVER=/usr/bin/chromedriver SELENIUM_CHROME_FLAGS=--ozone-platform=x11
+Environment=SE_CACHE_PATH=/var/lib/analisi-investimenti/data/selenium-cache
+# Dati in /var/lib/analisi-investimenti/data (DATA_DIR predefinita da STATE_DIRECTORY).
+# Un archivio già inizializzato con dati spariti o diversi non parte come archivio nuovo.
+ExecStartPre=/opt/analisi-investimenti/.venv/bin/python /opt/analisi-investimenti/deploy/archive.py guard /var/lib/analisi-investimenti
+ExecStart=/usr/bin/xvfb-run -a -s "-screen 0 1280x1024x24" /opt/analisi-investimenti/.venv/bin/python -m uvicorn app.main:app --host ${ANALISI_HOST} --port ${ANALISI_PORT} --workers 1 --no-proxy-headers
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=120
+KillMode=control-group
+SyslogIdentifier=analisi-investimenti
+
+StateDirectory=analisi-investimenti
+StateDirectoryMode=0750
+UMask=0077
+
+# Protezioni come palestra, con le stesse eccezioni per Chromium: niente RestrictNamespaces né
+# MemoryDenyWriteExecute (JIT di V8), filtro delle chiamate di sistema solo @system-service
+# (Chromium usa capset), AF_NETLINK. In più chroot: qui Chromium è grafico e con la sua sandbox,
+# che chiude i processi figli con chroot (senza: "Zygote process exited prematurely", provato
+# sul Pi 5 il 23/11/2026).
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+ProtectProc=invisible
+RemoveIPC=yes
+SystemCallFilter=@system-service
+SystemCallFilter=chroot
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

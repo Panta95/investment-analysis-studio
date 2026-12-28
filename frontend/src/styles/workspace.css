@@ -1,0 +1,18 @@
+.portfolio-view-nav { margin-bottom: 16px; }
+@media (max-width: 640px) {
+  .portfolio-view-nav { flex-wrap: wrap; gap: 0 20px; overflow: visible; }
+  .portfolio-view-nav .tab { min-height: 44px; }
+  .position-card { border-bottom: 1px solid var(--line); padding-bottom: 16px; min-width: 0; }
+  .position-card > a { display: block; overflow-wrap: anywhere; }
+  .positions-table { display: none; }
+  .positions-table.is-expanded { display: block; margin-top: 16px; }
+}
+@media print {
+  .positions-table { display: block; }
+}
+
+/* Selezione compatta: scelte correnti sempre visibili, un unico catalogo scorrevole. */
+@media (max-width: 540px) {
+  .models-table td:first-child { display: block; overflow-wrap: anywhere; }
+  .models-table td[data-label] > * { min-width: 0; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+}

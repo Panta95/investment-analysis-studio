@@ -1,0 +1,33 @@
+/* Ordered entry point: preserve the cascade when editing domain styles.
+ * Theme tokens and fonts live in foundation.css; shared controls stay global. */
+@import "./foundation.css";
+@import "./controls.css";
+@import "./selection.css";
+@import "./metrics.css";
+@import "./charts.css";
+@import "./tables.css";
+@import "./overlays.css";
+@import "./navigation.css";
+@import "./forms.css";
+@import "./status.css";
+@import "./instrument-detail.css";
+@import "./portfolio.css";
+@import "./auth.css";
+@import "./feedback.css";
+@import "./responsive.css";
+@import "./refresh.css";
+@import "./print.css";
+@import "./diagnostics.css";
+
+@import "./history.css";
+
+@import "./targets.css";
+
+/* Lo stile comune della revisione grafica: per ultimo, vince sulle superfici vecchie. */
+@import "./menus.css";
+@import "./ui.css";
+@import "./real-portfolio.css";
+@import "./accounts.css";
+@import "./crypto.css";
+@import "./tax-page.css";
+@import "./instruments.css";

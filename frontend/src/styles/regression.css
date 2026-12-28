@@ -1,0 +1,37 @@
+/* Regressione sul benchmark in fondo ad Andamento (giro 8, passo 4). */
+
+.reg-body { display: grid; gap: 14px; }
+.reg-body .note { margin: 8px 0 0; color: var(--muted); font-size: var(--text-sm); max-width: 110ch; }
+.reg-intro { margin: 0; max-width: 110ch; }
+
+/* Controlli in riga: benchmark in sola lettura, rendimenti, finestra, monetario, date, Calcola. */
+.reg-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; }
+.reg-controls .field-stack { margin: 0; min-width: 0; }
+.reg-controls select { min-width: 150px; }
+.reg-controls .reg-date input { width: 140px; }
+.reg-benchmark { margin: 0; font-size: var(--text-sm); color: var(--muted); }
+.reg-benchmark b { color: var(--text); font-weight: 600; }
+.reg-benchmark .link-action { margin-left: 10px; }
+.reg-run { height: 36px; }
+
+/* Risultato: In breve e beta nel tempo affiancati. */
+.reg-result { display: grid; gap: 14px; transition: opacity 0.15s; }
+.reg-result.is-stale { opacity: 0.45; filter: grayscale(0.5); }
+.reg-brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.reg-card { margin: 0; border-color: var(--line-soft); }
+.reg-card .card-head { margin-bottom: 4px; }
+.reg-says { display: grid; }
+.reg-says > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: var(--text-sm); }
+.reg-says > div:last-child { border-bottom: 0; }
+.reg-says b { font-weight: 600; }
+
+.reg-fold { border-top: 1px solid var(--line-soft); }
+.reg-fold .table-scroll { margin-top: 8px; }
+.reg-warnings { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; color: var(--muted); font-size: var(--text-sm); }
+
+.reg-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; }
+.reg-foot-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 900px) {
+  .reg-brief { grid-template-columns: minmax(0, 1fr); }
+}

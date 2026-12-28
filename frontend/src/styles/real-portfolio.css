@@ -1,0 +1,593 @@
+/* Il portafoglio reale: impaginazione propria della pagina. I componenti
+   (card, fasce, tabella, barra del peso) stanno in ui.css. */
+
+.entity-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.real-portfolio .page-head h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.real-portfolio .page-head-meta b {
+  color: var(--text);
+}
+
+.portfolio-band .entity-description {
+  margin: -4px 0 0;
+}
+
+.portfolio-summary {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
+.portfolio-summary .wealth-card {
+  padding-bottom: 0;
+}
+
+.portfolio-mini-stats {
+  margin: auto -24px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.positions-card .card-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.weight-legend-end {
+  margin-left: auto;
+}
+
+.weight-legend-end .organization-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin: 0;
+}
+
+.weight-legend-end .field-stack {
+  gap: 2px;
+  font-size: var(--text-xs);
+}
+
+.weight-legend-end select {
+  min-height: 30px;
+  padding-block: 2px;
+  font-size: var(--text-xs);
+}
+
+.weight-legend-end .secondary-button {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: var(--text-xs);
+}
+
+.positions-table .wbar-head {
+  min-width: 140px;
+}
+
+.positions-table th .sub {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.position-detail {
+  display: grid;
+  gap: 14px;
+}
+
+.position-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 16px;
+}
+
+.position-detail-head h3 {
+  margin: 0 0 2px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.position-detail-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.position-detail-warnings {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--estimate);
+  font-size: var(--text-sm);
+}
+
+.position-detail-stats {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.position-detail-stats > div {
+  padding: 10px 14px;
+}
+
+/* Data, fonte e ultimo controllo del prezzo, una riga ciascuno. */
+.price-provenance {
+  display: block;
+}
+
+.position-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.position-detail-body .card {
+  padding: 14px 16px;
+}
+
+.position-detail-body .card-head {
+  margin-bottom: 6px;
+}
+
+.position-detail-chart .fold {
+  margin: 8px -16px -14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.closed-positions summary h2 {
+  font-size: var(--text-base);
+}
+
+/* Da dove viene il risultato: barre divergenti per strumento, mensili per mese. */
+.contrib-list {
+  display: grid;
+  margin-bottom: 10px;
+}
+
+.contrib-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.3fr) minmax(160px, 1fr) 130px 64px;
+  gap: 14px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--text-sm);
+}
+
+.contrib-row:first-child {
+  border-top: 0;
+}
+
+.contrib-row > .figure {
+  text-align: right;
+}
+
+.contrib-name {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.contrib-name .sub {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.contrib-bar {
+  position: relative;
+  height: 12px;
+  border-left: 0;
+  background: linear-gradient(to right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+
+.contrib-bar > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+
+.contrib-gain {
+  background: var(--measured);
+}
+
+.contrib-loss {
+  background: var(--loss);
+}
+
+.contrib-total {
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid var(--text);
+}
+
+.month-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 220px auto;
+  gap: 4px 8px;
+  margin: 10px 0 6px;
+}
+
+.month-chart-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+.month-chart-plot {
+  position: relative;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.month-chart-zero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--line);
+}
+
+.month-chart-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.month-chart-col > span {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+
+.month-chart-col:hover > span {
+  opacity: 1;
+}
+
+.month-chart-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.month-chart-labels {
+  grid-column: 2;
+  position: relative;
+  height: 16px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.month-chart-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.regression-panel .fold-body {
+  display: grid;
+  gap: 12px;
+}
+
+/* Composizione */
+.portfolio-allocation {
+  display: grid;
+  gap: 16px;
+}
+
+.portfolio-allocation .grid-2 {
+  align-items: stretch;
+}
+
+.portfolio-allocation .card-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.allocation-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.allocation-warnings {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.companies-table td:nth-child(2) {
+  font-weight: 500;
+}
+
+.companies-table .pill {
+  word-spacing: normal;
+}
+
+/* Pianificazione */
+.model-panel .card-aside,
+.invest-panel .card-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.model-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.model-panel .card-head {
+  margin-bottom: 0;
+}
+
+.weights-state-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.weights-state-summary b {
+  color: var(--text);
+}
+
+.sub-inline {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-body);
+}
+
+.plan-table td.plan-indent,
+.orders-table td.plan-indent {
+  padding-left: 24px;
+}
+
+.diverge-cell {
+  display: grid;
+  gap: 4px;
+  min-width: 170px;
+}
+
+.diverge {
+  position: relative;
+  height: 10px;
+  background: linear-gradient(to right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+
+.diverge > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.diverge-band {
+  border-left: 1px solid var(--text);
+  border-right: 1px solid var(--text);
+  background: rgba(19, 27, 38, 0.07);
+  opacity: 0.55;
+}
+
+.diverge-in {
+  top: 2px !important;
+  bottom: 2px !important;
+  border-radius: 2px;
+  background: var(--measured);
+}
+
+.diverge-out {
+  top: 2px !important;
+  bottom: 2px !important;
+  border-radius: 2px;
+  background: var(--estimate);
+}
+
+.invest-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.invest-form {
+  display: grid;
+  gap: 16px;
+}
+
+.invest-form .field-stack {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.invest-form small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.invest-form input {
+  height: 36px;
+}
+
+.invest-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.invest-out {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.invest-out > .fold {
+  margin: 0 -20px -20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.invest-notes p {
+  margin: 0 0 6px;
+}
+
+/* Operazioni */
+.ledger-card {
+  display: grid;
+  gap: 12px;
+}
+
+.ledger-card .card-head {
+  margin-bottom: 0;
+}
+
+.ledger-toolbar .button {
+  height: 36px;
+}
+
+.ledger-date input {
+  width: 150px;
+}
+
+.ledger-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 10px;
+}
+
+.ledger-toolbar input,
+.ledger-toolbar select {
+  height: 36px;
+}
+
+.ledger-search {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.ledger-search input {
+  width: 100%;
+}
+
+.ledger-toolbar .searchable-select {
+  min-width: 200px;
+}
+
+.ledger-toolbar .searchable-select > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.ledger-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.ledger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ledger-table td {
+  vertical-align: top;
+}
+
+.ledger-count {
+  margin: 0;
+}
+
+.op-type {
+  font-weight: 500;
+}
+
+.op-buy,
+.op-transfer_in {
+  color: var(--measured-strong);
+}
+
+.op-sell,
+.op-redemption {
+  color: var(--chart-3);
+}
+
+.coupon-strips {
+  display: grid;
+  gap: 8px;
+}
+
+.coupon-strips > p {
+  margin: 0;
+}
+
+.info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: var(--text-sm);
+}
+
+.coupon-strip-end {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.transaction-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.positions-table td:first-child { min-width: 210px; }
+
+/* Rendimento e vendita di un'obbligazione: tabella, calcolatore ed esito sono
+   tre blocchi, non una colonna sola. */
+.bond-panel form,
+.bond-panel form + .stat-grid {
+  margin-top: 16px;
+}
+
+/* La liquidità del conto per valuta, sotto la valuta del sottostante. */
+.cash-by-currency {
+  margin: 12px 0 0;
+}

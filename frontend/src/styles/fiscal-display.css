@@ -1,0 +1,15 @@
+.tax-money { white-space: nowrap; font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
+.transaction-fiscal { display: grid; gap: 4px; min-width: 230px; max-width: 320px; font-family: var(--font-body); word-spacing: normal; }
+.metrics-table .transaction-fiscal { margin-top: 0; color: var(--text); font-size: inherit; }
+.transaction-fiscal > strong { font-size: inherit; }
+.transaction-fiscal > .compact-meta { font-size: var(--text-sm); }
+.transaction-fiscal details > summary { cursor: pointer; color: var(--muted); font-size: var(--text-sm); }
+.metrics-table .transaction-fiscal .fiscal-detail-body, .metrics-table .transaction-fiscal .fiscal-detail-body div { text-align: left; }
+.fiscal-detail-body { padding-top: 8px; font-size: var(--text-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.fiscal-detail-body p { margin: 0 0 8px; }
+.fiscal-payment { border-top: 1px solid var(--line-soft); padding: 8px 0; }
+.withholding-fields { grid-column: 1 / -1; min-width: 0; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.withholding-fields > summary { cursor: pointer; color: var(--muted); }
+.withholding-recorded { color: var(--text); }
+.withholding-body { display: grid; gap: 12px; padding-top: 12px; }
+.withholding-body p { margin: 0; }

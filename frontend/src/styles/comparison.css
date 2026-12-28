@@ -1,0 +1,98 @@
+/* Il Confronto: la barra della selezione in testata, la riga dei dati, le
+   finestre mobili con la loro distribuzione, i contributi e la
+   sovrapposizione. Il resto viene da ui.css. */
+.cmp-page { min-width: 0; }
+
+.sel-bar { display: grid; gap: 12px; padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel-soft, var(--neutral-soft)); }
+.sel-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sel-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 3px 3px 12px; max-width: 100%;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: var(--text-sm);
+}
+.sel-chip b { font-weight: 600; white-space: nowrap; }
+.sel-chip .type-tag { margin: 0; }
+.sel-chip-detail { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+.sel-chip .icon-button { width: 26px; height: 26px; }
+.add-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+  border: 1px dashed var(--button-line); background: transparent; color: var(--measured-strong);
+  font-size: var(--text-sm); font-weight: 500; cursor: pointer;
+}
+.add-chip:hover { background: var(--accent-soft); border-color: var(--measured); }
+.sel-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.sel-control { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--muted); }
+.sel-period { display: inline-flex; align-items: center; }
+.sel-period .segmented { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.segmented-extra {
+  height: 100%; padding: 6px 10px; border: 0; border-radius: 0 9px 9px 0; margin-left: -1px;
+  background: var(--button-soft-bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted);
+  font-size: var(--text-xs); font-family: var(--font-figure); cursor: pointer;
+}
+.segmented-extra:hover, .segmented-extra.active { color: var(--measured-strong); }
+.sel-popover { width: 320px; padding: 14px; display: grid; gap: 12px; }
+.sel-popover .field-stack { margin: 0; }
+.sel-end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.cmp-band .tab-bar { margin-top: 2px; }
+
+.cmp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: var(--text-sm); color: var(--muted); }
+.cmp-meta b { color: var(--text); font-weight: 500; }
+.cmp-body { display: grid; gap: 16px; transition: opacity 0.15s; }
+.cmp-body.is-stale { opacity: 0.45; filter: grayscale(0.5); }
+
+.cmp-name { display: inline-flex; align-items: center; gap: 8px; }
+.cmp-measures td .sub { padding-left: 24px; }
+.cmp-risk { align-items: start; }
+
+.roll-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.range-rows { display: grid; gap: 14px; margin-bottom: 10px; }
+.range-row { display: grid; gap: 4px; font-size: var(--text-sm); }
+.range-row-top { display: flex; align-items: center; gap: 8px; }
+.range-row-top .figure { margin-left: auto; }
+.range-row svg { display: block; width: 100%; height: 22px; overflow: visible; }
+.range-zero { stroke: var(--axis); stroke-dasharray: 2 2; }
+.range-row-values { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); word-spacing: -0.2em; }
+
+.cmp-contrib .contrib-row { grid-template-columns: minmax(200px, 1.2fr) minmax(160px, 1.4fr) 96px; }
+.cmp-overlap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cmp-overlap .small { margin-top: 10px; }
+
+/* Il pannello Aggiungi: un elenco unico, raggruppato. */
+.add-list { display: grid; gap: 6px; }
+.add-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: var(--radius-sm); background: var(--panel); font-size: var(--text-sm);
+}
+.add-row .sub { display: block; color: var(--muted); font-size: var(--text-xs); }
+.add-elsewhere > summary { padding: 12px 16px; }
+.add-elsewhere .fold-body { padding: 0 16px 16px; }
+
+@media (max-width: 1050px) {
+  .roll-grid, .cmp-overlap { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Sovrapposizione fra ETF: la zona del Venn si sceglie fondo per fondo. */
+.ovl-heading { margin: 0 0 10px; font-size: var(--text-sm); font-weight: 600; }
+.ovl-funds { display: grid; gap: 6px; }
+.ovl-fund { display: grid; grid-template-columns: minmax(80px, 160px) auto; gap: 12px; align-items: center; }
+.ovl-fund-name { font-size: var(--text-sm); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ovl-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.ovl-min { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted); margin-right: 4px; }
+.ovl-region { margin: 14px 0 10px; font-size: var(--text-sm); }
+.ovl-filter .caveat { margin-top: 12px; }
+.ovl-table { margin-top: 20px; }
+.ovl-table tfoot th, .ovl-table tfoot td { border-top: 1px solid var(--line); padding-top: 8px; }
+.ovl-table tfoot th { text-align: left; font-weight: 600; }
+.ovl-sort {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer;
+}
+.ovl-sort:hover { color: var(--teal); }
+.heat-cell-button {
+  display: block; width: 100%; height: 100%; min-height: 32px; padding: 0 6px; border: 0; border-radius: 4px;
+  background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.heat-cell-button:hover, .heat-cell-button:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.heat-table td.heat-active { box-shadow: inset 0 0 0 2px var(--teal-strong); }
+.ovl-fund .segmented { justify-self: start; }
+.ovl-min { white-space: nowrap; }
+.ovl-table tfoot th { border-bottom: 0; }

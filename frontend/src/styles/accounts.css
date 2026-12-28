@@ -1,0 +1,410 @@
+/* Conti e intermediari, Gruppi: impaginazioni proprie delle pagine. I
+   componenti comuni stanno in ui.css. */
+
+/* ------------------------------------------------------------ gruppi */
+
+.group-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 16px;
+}
+
+.group-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.group-card:hover {
+  border-color: var(--measured);
+}
+
+.group-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.group-card-head > div:first-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.group-card-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.group-card-head .popover-root {
+  margin: -6px -8px 0 auto;
+}
+
+.group-card-figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+
+.group-card-members {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.group-card-members li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.group-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.group-card-foot b {
+  color: var(--text);
+}
+
+/* ---------------------------------------------------- entrate e uscite */
+
+.cashflow-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cashflow-cols > div {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cashflow-figures {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.cashflow-figures > div {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cashflow-figures > div:last-child {
+  border-bottom: 0;
+}
+
+.cashflow-figures dd {
+  margin: 0;
+}
+
+.cashflow-note {
+  margin: 14px 0 0;
+}
+
+/* ------------------------------------------------------ elenco dei conti */
+
+.account-name-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.account-portfolios {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.account-portfolios a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.account-portfolios a:hover {
+  color: var(--measured-strong);
+}
+
+.composition-bar {
+  display: flex;
+  gap: 2px;
+  width: 140px;
+  height: 8px;
+}
+
+.composition-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.accounts-note {
+  margin: 12px 0 0;
+}
+
+.accounts-table .group-row .sub {
+  font-weight: 400;
+}
+
+/* Una sezione in valuta sotto il suo conto: rientrata, la sua liquidità è già nel conto. */
+.accounts-table .account-section-row td:first-child {
+  padding-left: 28px;
+}
+
+.accounts-table .account-section-row td {
+  background: var(--surface-muted, rgba(127, 127, 127, 0.04));
+}
+
+.account-sections {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-sections li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+/* ---------------------------------------------------- dettaglio del conto */
+
+.account-tab {
+  display: grid;
+  gap: 16px;
+}
+
+.account-tab[hidden],
+.account-settings[hidden] {
+  display: none;
+}
+
+.interest-note {
+  max-width: 90ch;
+  margin: 0 0 8px;
+}
+
+.interest-input {
+  width: 110px;
+  text-align: right;
+}
+
+.row-actions-cell {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.row-actions-cell .button + .button {
+  margin-left: 4px;
+}
+
+.balance-card {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.balance-figures {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.balance-flows {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  font-size: var(--text-sm);
+}
+
+.balance-flows > div {
+  display: flex;
+  gap: 8px;
+}
+
+.balance-flows dt {
+  color: var(--muted);
+}
+
+.balance-flows dd {
+  margin: 0;
+}
+
+.balance-chart {
+  min-width: 0;
+}
+
+.balance-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.balance-grid {
+  stroke: var(--line-soft);
+  stroke-width: 1;
+}
+
+.balance-tick {
+  fill: var(--muted);
+  font-family: var(--font-figure);
+  font-size: 11px;
+}
+
+.balance-area {
+  fill: var(--panel-soft);
+}
+
+.balance-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.movement-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.movement-filters .field-stack {
+  margin-bottom: 0;
+  min-width: 150px;
+}
+
+.movement-filters .movement-search {
+  flex: 1 1 280px;
+}
+
+.category-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.origin a {
+  color: var(--measured-strong);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.origin a.origin-quiet {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.origin a:hover {
+  text-decoration: underline;
+}
+
+.row-menu-cell {
+  width: 40px;
+  text-align: right;
+}
+
+.movements-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.settings-wide {
+  grid-column: 1 / -1;
+}
+
+.settings-grid .card .form-grid .field-stack {
+  margin-bottom: 0;
+}
+
+.fee-fields {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.settings-preview {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--panel-soft);
+  font-size: var(--text-sm);
+}
+
+.settings-preview p {
+  margin: 0;
+}
+
+.settings-preview-rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.settings-preview-rows > div {
+  display: grid;
+  gap: 1px;
+}
+
+.formula {
+  color: var(--muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-xs);
+}
+
+.danger-zone h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.currency-holding-table td {
+  vertical-align: top;
+}

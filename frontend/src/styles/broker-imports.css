@@ -1,0 +1,168 @@
+/* Importazione dei movimenti: testata con i passi, documenti, righe in tabella, barra in fondo. */
+
+.broker-import-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.import-strong { color: var(--text); }
+
+/* ------------------------------------------------------------------- passi */
+
+.import-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 0; padding: 0; list-style: none; }
+.import-step { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; background: var(--neutral-soft); color: var(--muted); font-size: var(--text-sm); }
+.import-step-mark { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); font-family: var(--font-figure); font-size: 0.72rem; }
+.import-step-done { background: var(--accent-soft); color: var(--measured-strong); }
+.import-step-done .import-step-mark { border-color: var(--measured); background: var(--measured); color: #fff; }
+.import-step-now { background: var(--panel); box-shadow: inset 0 0 0 1px var(--measured); color: var(--text); font-weight: 500; }
+
+/* --------------------------------------------------------------- documenti */
+
+.import-documents { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.import-documents-empty { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: center; }
+.import-drop { display: grid; justify-items: center; gap: 6px; padding: 22px 16px; border: 1.5px dashed var(--button-line, var(--line)); border-radius: var(--radius); background: var(--panel-soft); color: var(--muted); font-size: var(--text-sm); text-align: center; }
+.import-drop > svg { color: var(--measured); }
+.import-drop b { color: var(--text); }
+.import-drop.is-dragging { border-color: var(--measured); background: var(--accent-soft); }
+.import-drop label.button { cursor: pointer; }
+.import-drop label.is-disabled { opacity: 0.55; cursor: default; }
+.import-drop label:focus-within { outline: 2px solid var(--measured); outline-offset: 2px; }
+.import-progress { justify-self: stretch; display: grid; gap: 5px; margin-top: 4px; text-align: left; }
+.import-progress-head { display: flex; justify-content: space-between; gap: 8px; color: var(--text); }
+.import-progress-meter { position: relative; height: 6px; border-radius: 3px; background: rgba(var(--accent-rgb), 0.18); overflow: hidden; }
+.import-progress-meter > span { position: absolute; top: 0; bottom: 0; left: 0; }
+.import-progress-done { background: var(--measured); transition: width 0.3s ease; }
+.import-progress-current { background: var(--measured); opacity: 0.45; animation: import-progress-pulse 1.1s ease-in-out infinite; }
+@keyframes import-progress-pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.6; } }
+.import-progress-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.import-progress small { color: var(--muted); font-size: var(--text-xs); }
+@media (prefers-reduced-motion: reduce) { .import-progress-current { animation: none; } }
+.import-doc-list .card-head { margin-bottom: 8px; }
+.import-doc-list.is-folded .card-head { margin-bottom: 0; }
+.import-doc-list ul[hidden] { display: none; }
+.import-doc-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.import-doc-toggle:focus-visible { outline: 2px solid var(--measured); outline-offset: 2px; border-radius: 4px; }
+.import-doc-toggle > svg { color: var(--muted); }
+.import-doc-count { color: var(--muted); font-size: var(--text-sm); font-weight: 400; }
+.import-doc-list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.import-doc { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--line-soft); border-radius: 8px; font-size: var(--text-sm); }
+.import-doc > svg { color: var(--muted); }
+.import-doc-name { min-width: 0; overflow-wrap: anywhere; }
+.import-doc-name a { color: var(--text); text-decoration: none; }
+.import-doc-name a:hover { color: var(--measured-strong); text-decoration: underline; }
+.import-doc-name small { display: block; color: var(--muted); font-size: var(--text-xs); }
+.import-empty-note { margin: 0; color: var(--muted); font-size: var(--text-sm); max-width: 60ch; }
+.import-doc-diagnostics { grid-column: 1 / -1; margin: 0; padding-left: 1rem; font-size: var(--text-sm); }
+.import-missing { padding: 14px 16px; }
+.import-missing > summary { font-size: var(--text-base); }
+.import-missing-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.import-missing-list { max-height: 340px; overflow-y: auto; }
+.import-missing-list code { user-select: all; }
+.import-missing-actions { display: flex; justify-content: flex-end; gap: 6px; white-space: nowrap; }
+.import-previous ul { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.import-previous li { display: flex; flex-wrap: wrap; gap: 8px; }
+.import-previous p { margin: 0; }
+
+/* ------------------------------------------------------------------ righe */
+
+.import-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.import-toolbar-end { display: flex; gap: 8px; margin-left: auto; }
+.import-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.import-filters button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.import-filters button b { color: var(--text); font-family: var(--font-figure); font-size: 0.72rem; font-weight: 500; }
+.import-filters button:hover { border-color: var(--measured); }
+.import-filters button[aria-pressed="true"] { border-color: var(--measured); background: var(--accent-soft); color: var(--measured-strong); }
+.import-filters-sep { width: 1px; margin: 2px 4px; background: var(--line); }
+
+.import-table td { vertical-align: top; }
+.import-table td.import-check, .import-table th.import-check { width: 30px; padding-right: 0; }
+.import-table input[type="checkbox"] { width: 15px; height: 15px; margin: 2px 0 0; accent-color: var(--measured); }
+.import-table td.muted { color: var(--muted); }
+.import-table .row-name { display: block; font-weight: 500; }
+.import-op-type { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-xs); }
+.import-op-type i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.import-op-type.op-buy i, .import-op-type.op-transfer_in i { background: var(--measured); }
+.import-op-type.op-sell i, .import-op-type.op-redemption i { background: var(--chart-3); }
+.import-op-type.op-dividend i { background: var(--estimate); }
+.import-src { color: var(--muted); font-size: var(--text-xs); overflow-wrap: anywhere; }
+.import-table td:nth-child(7) { max-width: 220px; }
+.import-state { min-width: 150px; max-width: 260px; }
+.import-state .sub { white-space: normal; }
+.import-table tr.in-order td:nth-child(2) { box-shadow: inset 2px 0 0 var(--estimate); }
+.import-table .import-toggle { margin: -4px 0; }
+/* Ogni riga è un <tbody>: la riga sotto si separa da sola. */
+.import-table tbody.import-row:not(:last-of-type) tr:last-child td { border-bottom: 1px solid var(--line-soft); }
+.import-table tbody.import-row tr.is-open td { border-bottom-color: transparent; }
+.import-order td { padding-block: 7px; background: var(--panel-soft); color: var(--muted); font-size: var(--text-xs); border-bottom: 1px solid var(--line-soft); }
+.import-order td b { color: var(--text); }
+.import-order-mark { display: inline-flex; margin-right: 6px; vertical-align: -1px; color: var(--estimate); }
+.import-table-note { margin: 10px 0 0; }
+.import-errors { color: var(--estimate-strong, var(--estimate)); }
+
+/* -------------------------------------------------------- dettaglio della riga */
+
+.import-detail { display: grid; gap: 14px; min-width: 0; max-width: 1000px; overflow-wrap: anywhere; }
+.import-explain { display: grid; gap: 6px; max-width: 90ch; color: var(--muted); font-size: var(--text-sm); }
+.import-explain b { color: var(--text); }
+.import-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.import-detail-actions .import-remove { margin-left: auto; }
+.import-order-summary { padding: 10px 12px; border-left: 2px solid var(--measured); border-radius: 0 8px 8px 0; background: var(--panel); font-size: var(--text-sm); }
+.import-order-summary p { margin: 0 0 6px; }
+.import-order-summary ul { margin: 6px 0 0; padding-left: 1.2rem; }
+.import-order-summary li { margin-top: 4px; }
+
+.import-fold > summary { cursor: pointer; color: var(--measured-strong); font-size: var(--text-sm); font-weight: 500; }
+.import-fold[open] > summary { margin-bottom: 8px; }
+.import-corrections > summary { color: var(--text); font-weight: 600; }
+.import-fold-body { display: grid; gap: 14px; }
+.import-fold-body > p { margin: 0; }
+
+.import-editor { display: grid; gap: 16px; }
+.import-editor .field-stack, .import-editor select, .import-editor input, .import-editor textarea { min-width: 0; max-width: 100%; }
+.import-field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.import-source-summary { display: grid; gap: 4px; padding: 10px 12px; border-left: 2px solid var(--measured); background: var(--panel); font-size: var(--text-sm); }
+.import-isin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.import-isin code { user-select: all; }
+.import-source-details { display: grid; gap: 6px; }
+.import-source-data { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; font-size: var(--text-sm); }
+.import-source-data div { padding: 6px 8px; border-radius: 6px; background: var(--panel); }
+.import-source-data dt { color: var(--muted); font-size: var(--text-xs); }
+.import-source-data dd { margin: 2px 0 0; font-family: var(--font-figure); }
+
+/* Il confronto fra le fonti (ImportComparison). */
+.import-review { display: grid; gap: 12px; min-width: 0; }
+.import-review .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.import-review-explanation p, .import-comparison-actions p, .import-distinct-choice p { margin: 4px 0; color: var(--muted); font-size: var(--text-sm); }
+.import-comparison-choices, .import-comparison-documents { display: flex; flex-wrap: wrap; gap: 6px; }
+.import-comparison-choices > strong, .import-comparison-documents > strong { flex-basis: 100%; font-size: var(--text-sm); }
+.import-comparison-choices [aria-pressed="true"], .import-comparison-documents [aria-pressed="true"] { border-color: var(--measured); background: var(--accent-soft); color: var(--measured-strong); }
+.import-source-comparison { overflow: hidden; border: 1px solid var(--line-soft); border-radius: 8px; background: var(--panel); }
+.import-comparison-head, .import-comparison-actions { display: grid; grid-template-columns: minmax(8rem, 0.8fr) repeat(2, minmax(0, 1fr)); gap: 12px; padding: 8px 12px; background: var(--panel-soft); font-size: var(--text-sm); }
+.import-comparison-field { display: grid; grid-template-columns: minmax(8rem, 0.8fr) repeat(2, minmax(0, 1fr)); gap: 12px; padding: 6px 12px; border-top: 1px solid var(--line-soft); font-size: var(--text-sm); }
+.import-comparison-field > span { color: var(--muted); }
+.import-comparison-field > div { font-family: var(--font-figure); }
+.import-comparison-field[data-different] { background: var(--estimate-soft); box-shadow: inset 3px 0 0 var(--estimate); }
+.import-comparison-actions button { width: 100%; white-space: normal; }
+.import-proposal { font-size: var(--text-sm); }
+.import-proposal p { margin: 4px 0; color: var(--muted); }
+
+/* ------------------------------------------------------------ elenco e barra */
+
+.import-batches { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.import-batches li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 8px; }
+.import-batches li.is-current { border-color: var(--measured); background: var(--accent-soft); }
+.import-batch-date { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.import-batches .small { grid-column: 1 / -1; }
+
+.import-commit-bar { margin-top: 16px; }
+.import-commit-bar .figure { color: inherit; }
+.import-bar-muted { opacity: 0.7; }
+
+/* Il PDF accanto alle righe: pannello fisso a destra, la pagina si restringe. */
+.import-viewer { position: fixed; inset: 0 0 0 auto; z-index: 30; display: grid; grid-template-rows: auto minmax(0, 1fr); width: var(--import-viewer-width); border-left: 1px solid var(--line); background: var(--panel); box-shadow: -8px 0 28px rgb(0 0 0 / .12); }
+.broker-import-page { --import-viewer-width: min(42vw, 760px); }
+.broker-import-page.has-viewer { padding-right: var(--import-viewer-width); }
+/* Con il documento aperto la provenienza si legge nel dettaglio: la colonna lascia spazio allo stato. */
+.has-viewer .import-table th:nth-child(7), .has-viewer .import-table td:nth-child(7):not([colspan]) { display: none; }
+.import-viewer-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.import-viewer-title { display: grid; flex: 1; min-width: 0; font-size: var(--text-sm); }
+.import-viewer-title b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.import-viewer-title small { color: var(--muted); font-size: var(--text-xs); }
+.import-viewer-frame { width: 100%; height: 100%; border: 0; background: var(--panel-soft); }
+@media (max-width: 900px) { .broker-import-page { --import-viewer-width: 100vw; } .broker-import-page.has-viewer { padding-right: 0; } }

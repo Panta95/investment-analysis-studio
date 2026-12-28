@@ -1,0 +1,123 @@
+/* Automazioni: fascia degli appuntamenti, giornata disegnata, esiti per tipo,
+   strumenti in tabella con gli esiti in miniatura, registro e impostazioni. */
+
+.automation-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.automation-page .page-section { display: grid; gap: 16px; }
+.automation-page .page-section > .page-band { margin-bottom: 0; }
+
+/* --- fascia degli appuntamenti */
+.automation-band .automation-word { font-family: var(--font-body); word-spacing: normal; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; }
+.automation-band .automation-word-warn { color: var(--estimate); }
+.automation-band .measure-detail a { color: var(--measured-strong); }
+
+/* --- la giornata */
+.day-chart { position: relative; padding-top: 4px; }
+.day-axis { position: relative; height: 18px; margin-left: 132px; border-bottom: 1px solid var(--line); font-family: var(--font-figure); font-size: 0.68rem; color: var(--muted); }
+.day-axis span { position: absolute; transform: translateX(-50%); }
+.day-axis span:first-child { transform: none; }
+.day-axis span:last-child { transform: translateX(-100%); }
+.day-lane { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; height: 30px; border-bottom: 1px dashed var(--line-soft); }
+.day-lane > b { padding-right: 10px; font-size: var(--text-sm); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-track { position: relative; height: 100%; }
+.day-track .sess { position: absolute; top: 8px; height: 14px; border-radius: 4px; background: var(--accent-soft); border: 1px solid rgba(12, 123, 96, 0.3); }
+.day-track .sess-window { top: 11px; height: 8px; background: rgba(12, 123, 96, 0.28); border: 0; }
+.day-track .sess.dim { background: var(--neutral-soft); border-color: var(--line); }
+.day-track .tick { position: absolute; top: 6px; width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: var(--measured); }
+.day-track .tick.wait { background: var(--estimate); }
+.day-track .tick.ko { background: var(--loss); }
+.day-track .tick.tick-small { top: 10px; height: 10px; width: 1.5px; opacity: 0.7; }
+.day-track .tick.future { width: 0; background: transparent; border-left: 1.5px dashed var(--measured); opacity: 1; }
+.day-track .tick.future-wait { border-left-color: var(--estimate); }
+.day-now { position: absolute; top: 18px; bottom: 0; left: calc(132px + (100% - 132px) * var(--at)); border-left: 2px solid var(--loss); z-index: 1; pointer-events: none; }
+.day-now > span { position: absolute; top: -18px; left: -12px; padding: 0 3px; background: var(--panel); color: var(--loss); font-family: var(--font-figure); font-size: 0.66rem; }
+.automation-day-card .card-aside .legend { font-size: var(--text-xs); }
+.legend-swatch { display: inline-block; width: 12px; height: 9px; border-radius: 3px; }
+.legend-session { background: var(--accent-soft); border: 1px solid rgba(12, 123, 96, 0.35); }
+.legend-presence { background: var(--neutral-soft); border: 1px solid var(--line); }
+.legend-done { width: 3px; height: 12px; background: var(--measured); }
+.legend-planned { width: 0; height: 12px; border-left: 1.5px dashed var(--measured); border-radius: 0; }
+
+/* --- da guardare */
+.automation-watch td { vertical-align: middle; }
+.automation-watch .watch-icon { width: 28px; padding-right: 0; }
+.automation-watch .watch-loss { color: var(--loss); }
+.automation-watch .watch-estimate { color: var(--estimate); }
+.automation-watch a { color: var(--text); text-decoration: none; }
+.automation-watch a:hover b { text-decoration: underline; }
+
+/* --- ultimo esito per tipo */
+.kind-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kind-card { display: grid; gap: 8px; align-content: start; padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--panel); }
+.kind-card .legend { font-size: var(--text-xs); gap: 4px 10px; }
+
+/* --- esiti in miniatura S, P, H */
+.mini-results { display: inline-flex; gap: 3px; }
+.mini-results i { display: inline-grid; place-items: center; width: 20px; height: 18px; border-radius: 4px; font-style: normal; font-family: var(--font-figure); font-size: 0.62rem; font-weight: 600; }
+.mini-results i.ok { background: var(--accent-soft); color: var(--measured-strong); }
+.mini-results i.wait { background: var(--estimate-soft); color: var(--estimate); }
+.mini-results i.ko { background: var(--loss-soft); color: var(--loss); }
+.mini-results i.off { background: var(--neutral-soft); color: var(--muted); }
+.mini-results i.none { border: 1px dashed var(--line); color: var(--muted); }
+
+/* --- barre dei filtri */
+.automation-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin-bottom: 12px; }
+.automation-toolbar .field-stack { margin-bottom: 0; min-width: 150px; }
+.automation-toolbar .automation-search { flex: 1 1 240px; }
+.automation-toolbar .check-line { align-self: center; }
+.automation-toolbar .automation-mini-legend, .automation-toolbar-end { margin-left: auto; align-self: center; }
+.automation-mini-legend > span { gap: 6px; }
+
+/* --- strumenti */
+.automation-instruments td { vertical-align: middle; }
+.automation-instruments td a { color: var(--text); text-decoration: none; }
+.automation-instruments td a:hover b { text-decoration: underline; }
+.automation-instruments .automation-reason-loss { color: var(--loss); }
+.automation-instruments .automation-reason-estimate { color: var(--estimate); }
+.automation-market { display: inline-flex; align-items: center; gap: 6px; }
+.automation-market select { max-width: 260px; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font: inherit; font-size: var(--text-sm); }
+
+/* --- registro */
+.automation-runs tr.clickable-row { cursor: pointer; }
+.automation-runs .row-chevron svg { transition: transform 0.15s ease; }
+.automation-runs .row-chevron[aria-expanded="true"] svg { transform: rotate(90deg); }
+.automation-detail { display: grid; gap: 10px; justify-items: start; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.automation-detail p { margin: 0; max-width: 90ch; }
+.automation-facts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; }
+.automation-facts dt { color: var(--muted); font-size: var(--text-xs); }
+.automation-facts dd { margin: 2px 0 0; }
+
+/* --- impostazioni */
+.automation-settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.automation-settings .automation-wide { grid-column: 1 / -1; }
+.automation-settings .card { margin: 0; }
+.automation-settings .card-flush .card-note { padding: 0 20px 16px; }
+.automation-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.automation-form small, .automation-retention-fields small { color: var(--muted); font-size: var(--text-xs); }
+.automation-windows input { width: 104px; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; }
+.automation-retention-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+.retention-bar { display: flex; height: 38px; overflow: hidden; border: 1px solid var(--line-soft); border-radius: 8px; font-size: var(--text-xs); }
+.retention-bar > div { flex: var(--grow) 1 0; display: grid; place-content: center; padding: 0 6px; border-left: 2px solid var(--panel); line-height: 1.2; text-align: center; min-width: 0; }
+.retention-bar > div:first-child { border-left: 0; }
+.retention-bar span, .retention-bar b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.retention-weekly { background: var(--accent-soft); color: var(--measured-strong); }
+.retention-monthly { background: #e0f0ea; color: var(--measured-strong); }
+.retention-quarterly { background: var(--neutral-soft); }
+.retention-yearly { background: var(--track); color: var(--muted); }
+
+@media (max-width: 960px) {
+  .kind-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .automation-settings, .automation-form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .kind-cards, .automation-retention-fields { grid-template-columns: minmax(0, 1fr); }
+  .day-lane { grid-template-columns: 84px minmax(0, 1fr); }
+  .day-axis { margin-left: 84px; }
+  .day-now { left: calc(84px + (100% - 84px) * var(--at)); }
+}
+
+/* Le tabelle nelle card senza margine partono allineate al titolo. */
+.automation-page .card-flush .data-table th:first-child,
+.automation-page .card-flush .data-table td:first-child { padding-left: 20px; }
+.automation-page .card-flush .data-table th:last-child,
+.automation-page .card-flush .data-table td:last-child { padding-right: 20px; }
+.automation-page .card-flush > .muted { padding: 0 20px 16px; }

@@ -1,0 +1,59 @@
+@media (max-width: 640px) {
+  .global-search-trigger kbd {
+    display: none;
+  }
+}
+
+/* Le tabelle corte (conti, gruppi, riepiloghi del patrimonio) sotto i 540px
+   diventano schede: una riga = un blocco con le etichette accanto ai valori,
+   niente scroll orizzontale. Le tabelle dense (posizioni, operazioni) restano
+   tabelle e scorrono, con l'ombra sul bordo a dirlo. */
+@media (max-width: 540px) {
+  .metrics-table.stacked-table {
+    min-width: 0;
+  }
+
+  .stacked-table thead {
+    display: none;
+  }
+
+  .stacked-table tbody tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .stacked-table tbody td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 3px 0;
+    border-bottom: 0;
+  }
+
+  /* L'etichetta viene dalla cella stessa: l'intestazione della colonna non
+     esiste piu', ma il dato non deve restare un numero anonimo. */
+  .stacked-table tbody td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  /* L'etichetta eredita dal td, e in una cella `num` erediterebbe il monospaziato
+     e il word-spacing negativo tarato sulle cifre: "Saldo in euro" ne uscirebbe
+     compresso. La voce da cifra spetta al valore, non all'etichetta. */
+  .stacked-table tbody td.num::before {
+    font-family: var(--font-body);
+    font-variant-numeric: normal;
+    word-spacing: normal;
+  }
+}
+
+/* Il contenuto resta nei suoi contenitori: nessun taglio della pagina. */
+.page-section > *, .panel-surface, .panel-header > *, .split-grid > * {
+  min-width: 0;
+}
+.panel-header { flex-wrap: wrap; }
+.reveal-more button { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }

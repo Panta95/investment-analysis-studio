@@ -1,0 +1,16 @@
+{
+  "name": "analisi-screenshots",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cattura screenshot delle pagine della web app per verifica grafica/impaginazione.",
+  "scripts": {
+    "shoot": "node screenshots.mjs",
+    "diff": "node compare.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.0",
+    "pngjs": "^7.0.0"
+  }
+}

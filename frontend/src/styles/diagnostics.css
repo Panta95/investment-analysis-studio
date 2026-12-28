@@ -1,0 +1,115 @@
+/* Diagnostica: testata con il debug, filtri condivisi, problemi con le ultime
+   24 ore disegnate, registro eventi con il JSON nella riga, test dei provider
+   affiancati e Sistema in due card. */
+
+.diagnostics-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.diagnostics-page .page-section { display: grid; gap: 16px; }
+.diagnostics-page .page-section > .page-band { margin-bottom: 0; }
+.diagnostics-page .page-head-actions { align-items: center; }
+.diagnostics-page .card { margin: 0; min-width: 0; }
+.diagnostics-page .note { margin: 10px 0 0; color: var(--muted); font-size: var(--text-xs); }
+
+/* --- fascia */
+.diag-band .diag-word { font-family: var(--font-body); word-spacing: normal; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; }
+.diag-band .diag-warn { color: var(--estimate); }
+
+/* --- filtri */
+.diag-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.diagnostics-page .diag-filters select { width: auto; flex: none; max-width: 100%; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; font-size: var(--text-sm); }
+.diag-search { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); min-width: 0; }
+.diag-search:focus-within { border-color: var(--measured); box-shadow: 0 0 0 3px var(--accent-soft); }
+.diag-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: var(--text-sm); }
+.diag-chips { margin: -4px 0 12px; }
+.diag-chip { gap: 6px; }
+.diag-chip .icon-button { width: 18px; height: 18px; }
+.diag-alert { margin: 0 0 12px; padding: 8px 12px; border-radius: 6px; background: var(--estimate-soft); font-size: var(--text-sm); }
+
+/* --- sigle dei livelli */
+.lvl { display: inline-flex; align-items: center; font-family: var(--font-figure); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+.lvl-err { background: var(--loss-soft); color: var(--loss); }
+.lvl-wrn { background: var(--estimate-soft); color: var(--estimate); }
+.lvl-inf { background: var(--neutral-soft); color: var(--muted); }
+.lvl-dbg { background: #f3effc; color: var(--chart-5); }
+
+/* --- problemi */
+.diag-issues td { vertical-align: top; }
+.diag-issues .diag-level-cell { width: 76px; }
+.diag-issue-main { min-width: 260px; max-width: 520px; }
+.diag-issue-main .diag-action { display: block; margin-top: 4px; font-size: var(--text-sm); }
+.diag-issue-main .sub.figure { margin-top: 4px; font-family: var(--font-figure); }
+.diag-when { white-space: nowrap; }
+.diag-row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.diag-hours { display: flex; align-items: flex-end; gap: 2px; height: 26px; }
+.diag-hours span { width: 5px; background: var(--line); border-radius: 1px; }
+.diag-hours span.on { background: var(--loss); }
+.diag-hours-wrn span.on { background: var(--estimate); }
+
+/* --- registro eventi */
+.diag-events tbody { border: 0; }
+.diag-events .diag-time { white-space: nowrap; width: 1%; }
+.diag-events .row-chevron svg { transition: transform 0.15s ease; }
+.diag-events .row-chevron[aria-expanded="true"] svg { transform: rotate(90deg); }
+.diag-event-main { overflow-wrap: anywhere; }
+.diag-json { margin: 0; max-height: 26rem; overflow: auto; padding: 12px 14px; border-radius: 8px; background: #0f1720; color: #d6dee8; font-family: var(--font-figure); font-size: 0.74rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.diag-json-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+/* --- test dei provider */
+.prov-tests { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: start; }
+.prov-picks { border: 0; margin: 0; padding: 0; min-width: 0; }
+.prov-pick { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 150px) minmax(0, 1fr); gap: 8px 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line-soft); font-size: var(--text-sm); }
+.prov-pick:first-of-type { border-top: 0; padding-top: 0; }
+.prov-pick-name { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.prov-pick-name input[type="checkbox"] { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--measured); }
+.prov-pick select, .prov-pick input:not([type="checkbox"]) { width: 100%; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; font-size: var(--text-sm); }
+.prov-pick-off { align-self: center; grid-column: 2 / -1; font-size: var(--text-xs); }
+.prov-card-picker { display: grid; gap: 6px; min-width: 0; }
+.prov-card-picker small { color: var(--muted); font-size: var(--text-xs); }
+.prov-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.prov-tests .card-aside select { height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; font-size: var(--text-sm); }
+
+.runtime-outcome { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; margin-bottom: 14px; border: 1px solid var(--line-soft); border-radius: 8px; font-size: var(--text-sm); }
+.runtime-outcome svg { flex: none; margin-top: 2px; }
+.runtime-outcome-ok { background: var(--accent-soft); color: var(--measured-strong); border-color: rgba(12, 123, 96, 0.25); }
+.runtime-outcome-ko { background: var(--loss-soft); color: var(--loss); border-color: rgba(164, 18, 60, 0.25); }
+.runtime-outcome-wait { background: var(--estimate-soft); color: var(--estimate); }
+.runtime-outcome-run { background: var(--neutral-soft); color: var(--text); }
+
+.prov-chains { display: grid; }
+.prov-chain { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-soft); font-size: var(--text-sm); }
+.prov-chain:first-child { border-top: 0; padding-top: 0; }
+.prov-chain .sub { display: block; margin-top: 2px; color: var(--muted); font-size: var(--text-xs); overflow-wrap: anywhere; }
+.chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chain-step { display: inline-flex; align-items: center; gap: 6px; }
+.chain-arrow { color: var(--line); }
+.stepx { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 6px; border-radius: 999px; font-size: var(--text-xs); border: 1px solid var(--line-soft); background: var(--panel); white-space: nowrap; }
+.stepx svg { flex: none; }
+.stepx-ok svg { color: var(--measured); }
+.stepx-ko { border-color: rgba(164, 18, 60, 0.3); background: var(--loss-soft); }
+.stepx-ko svg { color: var(--loss); }
+.stepx-na { color: var(--muted); border-style: dashed; }
+.stepx-run svg { color: var(--estimate); }
+.stepx .figure { font-size: 0.68rem; color: var(--muted); }
+.prov-details { display: grid; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.prov-details li { display: grid; gap: 6px; padding: 10px 12px; border-radius: 8px; background: var(--panel-soft); }
+.prov-details p { margin: 0; }
+
+/* --- sistema */
+.diag-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.diag-two > .diag-wide { grid-column: 1 / -1; }
+.diag-kv { display: grid; grid-template-columns: 210px minmax(0, 1fr); margin: 0; font-size: var(--text-sm); }
+.diag-kv > div { display: contents; }
+.diag-kv dt, .diag-kv dd { margin: 0; padding: 9px 0; border-top: 1px solid var(--line-soft); }
+.diag-kv > div:first-child dt, .diag-kv > div:first-child dd { border-top: 0; }
+.diag-kv dt { color: var(--muted); }
+.diag-kv dd { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; overflow-wrap: anywhere; }
+
+/* Il collegamento alla diagnostica dell'ultima operazione, nelle altre pagine. */
+.diagnostic-error-link { font-size: var(--text-sm); }
+
+@media (max-width: 1100px) {
+  .prov-tests, .diag-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .prov-pick, .prov-chain, .diag-kv { grid-template-columns: minmax(0, 1fr); }
+  .prov-pick-off { grid-column: 1; }
+}

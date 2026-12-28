@@ -1,0 +1,49 @@
+
+.compact-action {
+  min-height: 32px;
+  padding: 6px 9px;
+  font-size: 0.86rem;
+}
+
+.compact-link-button {
+  min-height: 32px;
+  padding: 6px 9px;
+  font-size: 0.86rem;
+}
+
+.snapshot-exposure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.snapshot-exposure-block {
+  min-width: 0;
+}
+
+/* Il selettore di classe e la riga che ne dichiara il peso, fra le ciambelle
+   (che restano sul portafoglio intero) e le distribuzioni, che invece filtra. */
+.exposure-class-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin: 18px 0 14px;
+}
+
+.snapshot-exposure-block h3 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+}
+
+.compact-table {
+  min-width: 760px;
+}
+
+.card-usage-list { padding-inline-start: 1.25rem; white-space: normal; }
+.card-usage-list li { margin-block: .5rem; overflow-wrap: anywhere; }
+.card-lifecycle-dialog { width: min(46rem, calc(100vw - 2rem)); max-height: 85dvh; overflow: auto; }
+.card-lifecycle-dialog .confirm-actions { flex-wrap: wrap; }
+.card-lifecycle-dialog button { white-space: normal; }
+
+.instrument-section { display: grid; gap: 16px; min-width: 0; }

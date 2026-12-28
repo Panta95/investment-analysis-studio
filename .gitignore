@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+backend/data/
+backend/sandbox-data/
+*-import-documents/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+*.sqlite3*
+tools/screenshots/output*/
+backend/.test-*/
+.ruff_cache/
+.pytest_cache/

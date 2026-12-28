@@ -1,0 +1,226 @@
+
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* Il pannello e' una superficie, non un oggetto che galleggia. L'ombra qui c'era su
+   tutto -- pannelli, tessere, tabelle -- e cosi' non separava piu' niente da niente.
+   Ora il pannello e' piatto, delimitato da una riga sottile: la gerarchia la fanno lo
+   spazio e la dimensione del testo, non le ombre. */
+.panel-surface {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  background: var(--panel);
+}
+
+.dense-list {
+  display: grid;
+  gap: 8px;
+}
+
+.dense-list-item {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 11px;
+  background: var(--panel-soft);
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+}
+
+.dense-list-item {
+  cursor: pointer;
+}
+
+.dense-list-item.active {
+  border-color: rgba(var(--accent-rgb),0.42);
+  background: var(--accent-soft);
+}
+
+/* Come per .search-result: i nomi dei fondi sono lunghi ("JPMorgan ETFs
+   (Ireland) ICAV - Global Research Enhanced Index Equity...") e senza questo
+   sfondano la cella e il pannello invece di andare a capo. */
+.dense-list-item > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dense-list-item span,
+.compact-meta {
+  color: var(--muted);
+}
+
+.dense-list-item small {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* Tendina di selezione con ricerca (SearchableSelect): l'input e' un campo
+   normale, la lista filtrata e' un popover ancorato sotto, che galleggia sul
+   resto senza spingere il layout. Le voci riusano .dense-list-item. */
+.searchable-select-control {
+  position: relative;
+}
+.searchable-select-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.searchable-select-empty {
+  margin: 0;
+  padding: 10px;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Il pulsante di conferma di un form sta sempre su una riga propria, allineato a
+   sinistra. Senza questo, con un numero dispari di campi finisce nella colonna
+   libera accanto a un campo; e un .cta-button figlio diretto della griglia, come
+   ogni grid item, si stirerebbe per tutta la colonna. */
+.form-grid .action-row,
+.form-grid > .cta-button {
+  grid-column: 1 / -1;
+}
+
+.form-grid > .cta-button {
+  justify-self: start;
+}
+
+.compact-field {
+  margin-bottom: 0;
+}
+
+/* Il modulo segue la contabile: dati essenziali, dettagli, totale e registrazione. */
+.transaction-entry .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.transaction-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.transaction-fields .compact-field > label,
+.searchable-select > label { font-weight: 700; }
+.transaction-fields input[aria-invalid="true"] { border-color: var(--danger); }
+.transaction-number-hint,
+.transaction-details,
+.transaction-summary,
+.transaction-duplicate { grid-column: 1 / -1; min-width: 0; }
+.transaction-number-hint { margin: 0; }
+.transaction-details { border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.transaction-details > summary { cursor: pointer; color: var(--muted); }
+.transaction-details-body { display: grid; gap: 12px; padding-top: 12px; }
+.transaction-summary { border-top: 1px solid var(--line); padding-top: 12px; }
+.transaction-summary dl { margin: 0; display: grid; gap: 6px; }
+.transaction-summary dl > div { display: flex; justify-content: space-between; gap: 16px; }
+.transaction-summary dt { color: var(--muted); }
+.transaction-summary dd { margin: 0; text-align: right; font-family: var(--font-figure); overflow-wrap: anywhere; }
+.transaction-summary .transaction-total { border-top: 1px solid var(--line-soft); margin-top: 4px; padding-top: 10px; font-weight: 600; }
+.transaction-total dt { color: var(--text); }
+.transaction-total dd { font-size: var(--text-lg); }
+.transaction-duplicate { margin: 0; border-left: 3px solid var(--estimate); background: var(--panel-soft); padding: 10px 12px; }
+@media (max-width: 1000px) {
+  .transaction-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .transaction-fields { grid-template-columns: minmax(0, 1fr); }
+  .transaction-entry .panel-header { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .transaction-summary dl > div { gap: 10px; }
+}
+
+.compact-field span {
+  font-weight: 700;
+}
+
+/* Un importo e la valuta in cui e' stato addebitato: due controlli, ma un campo solo.
+   La valuta sta stretta accanto al numero perche' e' una precisazione, non una
+   domanda a se': il protagonista resta l'importo. Quando la valuta non e' una scelta
+   (titolo in euro) al posto del menu resta la sigla, cosi' il campo non cambia forma
+   e la riga non balla passando da uno strumento all'altro. */
+.money-input {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.money-input input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.money-input select,
+.money-input .money-unit {
+  flex: 0 0 5rem;
+  width: 5rem;
+}
+
+/* "per quota" e' piu' lungo di una sigla di valuta: senza questo il menu resta
+   troncato a meta' parola, e un controllo che non si legge non si usa. */
+.money-input select.money-mode {
+  flex-basis: 7.5rem;
+  width: 7.5rem;
+}
+
+.money-input .money-unit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: var(--field-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.inline-cta {
+  width: auto;
+  min-width: 150px;
+  margin-top: 0;
+}
+

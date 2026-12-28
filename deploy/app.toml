@@ -1,0 +1,16 @@
+# Esempio locale per le verifiche di coerenza delle unità systemd.
+[app]
+id = "analisi-investimenti"
+nome = "Investment Analysis Studio"
+prefisso_env = "ANALISI_"
+
+[esecuzione]
+servizi = ["analisi-investimenti.service"]
+timer = ["analisi-investimenti-backup.timer"]
+
+[rete]
+porta = 8000
+bind = "127.0.0.1"
+
+[backup]
+sqlite = ["/var/lib/analisi-investimenti/data/market_cache.sqlite3"]

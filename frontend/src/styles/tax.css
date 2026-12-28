@@ -1,0 +1,4 @@
+/* L'anteprima fiscale di un'operazione, usata fuori dalla pagina Fiscalità (che
+   ha il suo stile in tax-page.css). */
+.tax-operation-preview { grid-column: 1 / -1; border-left: 3px solid var(--teal); padding: .8rem 1rem; background: var(--accent-soft); }
+.tax-operation-preview a { color: var(--teal); }

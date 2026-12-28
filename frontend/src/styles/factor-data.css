@@ -1,0 +1,52 @@
+/* Analisi › Dati e fonti (giro 8, passo 3). */
+
+.fd-page { display: grid; gap: 16px; min-width: 0; }
+.fd-page .note { margin: 10px 0 0; color: var(--muted); font-size: var(--text-sm); max-width: 110ch; }
+.fd-status { margin: -8px 0 0; min-height: 1em; color: var(--measured-strong, var(--measured)); }
+.fd-status:empty { display: none; }
+
+/* Fonti pubbliche */
+.fd-sources td.fd-stale { color: var(--estimate); }
+
+/* Serie salvate: barra del periodo su una scala comune */
+.fd-series-table { min-width: 900px; table-layout: fixed; }
+.fd-col-name { width: 29%; }
+.fd-col-unit { width: 17%; }
+.fd-col-period { width: 25%; }
+.fd-col-count { width: 9%; }
+.fd-col-used { width: 16%; }
+.fd-col-chev { width: 40px; }
+.fd-series-table td { overflow-wrap: anywhere; }
+.fd-scale { position: relative; height: 14px; margin-top: 4px; font-family: var(--font-figure); font-size: 10px; font-weight: 400; color: var(--muted); }
+.fd-scale span { position: absolute; top: 0; transform: translateX(-2px); }
+.fd-cov { position: relative; height: 8px; border-radius: 999px; background: var(--track); }
+.fd-cov span { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--measured); }
+.fd-series-table .sub.figure { margin-top: 4px; font-family: var(--font-figure); }
+.fd-unit-flag { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; color: var(--estimate); }
+.fd-series-table tr.fd-missing td { color: var(--muted); }
+
+/* Dettaglio nella riga */
+.fd-detail { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
+.fd-detail > .card { margin: 0; }
+.fd-detail .facts dd { max-width: 70%; }
+.fd-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.fd-detail-chart .card-head { margin-bottom: 6px; }
+.fd-detail-chart .card-head h2 { font-size: var(--text-sm); }
+.fd-revision-pick { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--muted); }
+.fd-revision-pick select { min-height: 28px; padding: 2px 8px; font-size: var(--text-xs); }
+.fd-revisions { margin-top: 10px; }
+.fd-revisions tr.fd-revision-shown td { background: var(--panel-soft); }
+
+/* Importazione nel pannello laterale */
+.fd-import .card { margin: 0; }
+.fd-import .fd-wide { grid-column: 1 / -1; }
+.fd-import .fd-more { margin-top: 12px; }
+.fd-import .fd-more .form-grid { margin-top: 10px; }
+.fd-csv { font-family: var(--font-figure); font-size: var(--text-sm); }
+.fd-preview { display: grid; gap: 10px; }
+.fd-preview .card-head { margin-bottom: 0; }
+.fd-preview .note { margin: 0; }
+
+@media (max-width: 900px) {
+  .fd-detail { grid-template-columns: minmax(0, 1fr); }
+}

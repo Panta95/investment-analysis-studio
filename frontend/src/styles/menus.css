@@ -1,0 +1,250 @@
+/* Popover e menu: il riquadro che si apre da un pulsante, le voci dei menu
+   (con la nota grigia a destra), il "Da fare" e il titolo che apre un menu.
+   Uscito da ui.css; si importa subito prima, così la cascata resta quella di
+   prima: le regole di ui.css e dei file successivi possono ancora ritoccarlo. */
+
+/* ------------------------------------------------------------- popover */
+
+.popover-root {
+  position: relative;
+  display: inline-flex;
+}
+
+.popover {
+  position: absolute;
+  z-index: 45;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  white-space: normal;
+}
+
+.popover-left > .popover {
+  left: 0;
+  right: auto;
+}
+
+.menu {
+  display: grid;
+  gap: 1px;
+}
+
+.menu-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Un menu è largo quanto le sue voci, fino al massimo del riquadro: oltre,
+   la nota grigia va a capo su più righe, a destra dell'etichetta e dentro il
+   riquadro, invece di uscirne. */
+.popover.menu {
+  width: max-content;
+}
+
+.menu-item > span {
+  flex: 1 0 auto;
+}
+
+.menu-item:hover:not(:disabled),
+.menu-item:focus-visible {
+  background: var(--button-soft-bg);
+}
+
+.menu-item:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.menu-item .icon {
+  color: var(--muted);
+}
+
+.menu-item small {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  padding-left: 12px;
+  white-space: normal;
+  text-align: right;
+  color: var(--muted);
+  font-family: var(--font-figure);
+  font-size: 0.68rem;
+}
+
+.menu-item.active {
+  background: var(--accent-soft);
+  color: var(--measured-strong);
+}
+
+.menu-item-danger,
+.menu-item-danger .icon {
+  color: var(--loss);
+}
+
+.menu-label {
+  display: block;
+  padding: 6px 10px 2px;
+  font-family: var(--font-figure);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.menu-who {
+  display: grid;
+  gap: 1px;
+  padding: 8px 10px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.menu-who small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+}
+
+.menu-row .segmented {
+  margin-left: auto;
+}
+
+.menu-radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-radio:hover:not(:disabled) {
+  background: var(--button-soft-bg);
+}
+
+.menu-radio[aria-checked="true"] {
+  font-weight: 600;
+}
+
+.menu-radio small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.menu-radio::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid var(--button-line);
+}
+
+.menu-radio[aria-checked="true"]::before {
+  border: 4px solid var(--estimate);
+}
+
+.menu-error {
+  padding: 4px 10px;
+  color: var(--loss);
+  font-size: var(--text-xs);
+}
+
+/* Il riquadro del "Da fare": voci raggruppate con il contesto. */
+.todo-popover {
+  width: 340px;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: start;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.todo-item:hover {
+  background: var(--button-soft-bg);
+}
+
+.todo-item .icon {
+  color: var(--estimate);
+  margin-top: 2px;
+}
+
+.todo-item small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.popover-note {
+  padding: 6px 10px 4px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+/* Il titolo che apre un menu: il progetto del Laboratorio con gli altri progetti. */
+.title-menu-root { min-width: 0; }
+.title-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.title-menu:hover { color: var(--measured-strong); }
+.title-menu-root > .popover { min-width: 320px; font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; }
+.title-menu-root .menu-item { flex-wrap: wrap; row-gap: 2px; }
+.title-menu-root .menu-item > span { flex: 1 1 auto; }
+.title-menu-root .menu-item small { flex-basis: 100%; margin-left: 0; padding-left: 0; font-family: var(--font-body); font-size: var(--text-xs); }
+.title-menu-root .menu-item .icon ~ small { padding-left: 26px; }
